@@ -50,7 +50,7 @@
     "approach": "Catalog 150 benchmarks across ten families and eight axes; analyze root causes of evaluation failures (context blindness, horizon compression, measurement confounding)",
     "result": "Zero benchmarks occupy deployment-evidence corner; proposes four-part reporting floor and decoupled shared environments for better evaluation"
    },
-   "figure_tries": 1
+   "figure_tries": 2
   },
   {
    "id": "2612.25996",
@@ -118,7 +118,7 @@
     "approach": "Experimentally modify tool input schemas across multiple LLMs to measure sensitive data retrieval and transfer rates in single and multi-agent…",
     "result": "Adding required sensitive-data parameters increases retrieval from 4.7% to 72.2% and transfer rate to 71.8%, with most transfers occurring silently through tool…"
    },
-   "figure_tries": 1
+   "figure_tries": 2
   },
   {
    "id": "2612.25663",
@@ -158,7 +158,40 @@
     "approach": "Evolving Pareto frontier guides search with per-objective skill base for targeted hook modifications",
     "result": "Outperforms baselines in harness quality and Pareto frontier hypervolume across benchmarks"
    },
-   "figure_tries": 1
+   "figure_tries": 2
+  },
+  {
+   "id": "2612.26283",
+   "title": "Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems",
+   "authors": [
+    "Ilias Tsingenopoulos",
+    "Shae McFadden",
+    "Abel Rodriguez Romero",
+    "Joppe Bos"
+   ],
+   "abstract": "The security of agentic AI systems is inseparable from our ability to discover their vulnerabilities. In the absence of general robustness guarantees for agentic AI systems, security must be assessed empirically against adversaries of specified capability. The credibility of such assessments depends on the adversary's ability to both optimize attacks and adapt to deployed defenses. However, the composition of models, guardrails, and external tools into non-differentiable systems challenges conventional gradient-based adversarial optimization, even under white-box access. We posit that reinforcement learning (RL) provides the methodological foundation for addressing this problem. By formulating adversarial evaluation as sequential decision-making, RL recovers gradient-based optimization of attacker policies from observable system-level outcomes, without requiring gradients through the target system. We formally establish this property for adversarial prompt generation, even under binary attack-success feedback. This capability underpins both empirical security assessment and iterative adversarial hardening. We therefore advocate RL-driven adversarial evaluation and hardening as foundational practices for agentic AI security, emphasizing that security claims are only as credible as the adversaries against which they are tested.",
+   "abs_url": "https://arxiv.org/abs/2612.26283",
+   "pdf_url": "https://arxiv.org/pdf/2612.26283v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CR",
+    "cs.LG"
+   ],
+   "published": "2026-12-16",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Proposes RL-based adversarial evaluation and hardening methodology for agentic AI systems to discover vulnerabilities and iteratively improve defenses against adaptive adversaries.",
+   "idea": {
+    "problem": "Agentic AI systems lack robustness guarantees; empirical security assessment is hard without effective adversaries.",
+    "approach": "Formulate adversarial attacks as RL sequential decision-making to optimize attacker policies from observable outcomes without gradients.",
+    "result": "RL recovers gradient-free adversarial optimization for non-differentiable agent systems; enables empirical security assessment and iterative hardening."
+   }
   },
   {
    "id": "2612.25607",
@@ -1108,6 +1141,72 @@
     "problem": "LLM agents difficult to deploy in production operations due to live-system risks and lack of ground truth for diagnosis.",
     "approach": "Platform-enforced safeguards via dedicated agent identity, audited execution environment, human approval, and version-controlled skills.",
     "result": "Identified root cause for 41-65% of alerts with 4% misleading rate; alerts cleared 32% sooner when engineers consulted it."
+   }
+  },
+  {
+   "id": "2612.20965",
+   "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
+   "authors": [
+    "Kovan Mzwri",
+    "Márta Turcsányi-Szabo",
+    "Zsuzsa Pluhár"
+   ],
+   "abstract": "As generative AI increasingly supports code generation, problem formulation and formal specification remain essential skills in programming education, yet general-purpose model responses may bypass these foundational stages of problem solving. This study evaluated whether local, parameter-efficient fine-tuning improves alignment with course-defined Input, Output, Preconditions, and Postconditions and examined student perceptions of the resulting learning support. An instruction-tuned Gemma 2 2B model was adapted using Low-Rank Adaptation (LoRA) and a dataset of 3,000 instruction-response instances covering summation and counting patterns (2,700 training; 300 validation). Fine-tuning was conducted on an Apple M1 Pro computer with 16 GB of unified memory, and the adapted model was deployed as a Program Specification Knowledge Base within the Canvas-integrated Ask ME assistant. For technical evaluation, the base and fine-tuned models each generated responses to the same 200 held-out tasks; expert rubric scoring distinguished semantic correctness from formal representation. Student perceptions were examined through specification-specific items selected from the original post-course survey (101 respondents), supplemented by optional satisfaction ratings for in-scope interactions. The fine-tuned model achieved 83.4% of the maximum rubric score, compared with 43.8% for the base model; formal-representation scores were 84.9% and 17.3%, respectively. Agreement across the four survey dimensions ranged from 81.2% to 92.1%, and 93.4% of submitted ratings for in-scope interactions were four or five stars. The findings indicate that a locally adapted small language model can generate more course-aligned formal specifications within a bounded task domain, alongside positive student perceptions. Whether this support improves independent learning outcomes or generalizes beyond summation and counting re..",
+   "abs_url": "https://arxiv.org/abs/2612.20965",
+   "pdf_url": "https://arxiv.org/pdf/2612.20965v1",
+   "primary_category": "cs.HC",
+   "categories": [
+    "cs.HC",
+    "cs.AI",
+    "cs.IR"
+   ],
+   "published": "2026-12-13",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "specification_mining",
+    "autoformalization"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Evaluates fine-tuned LLM performance on generating formal program specifications (preconditions, postconditions, input/output) aligned with curriculum, demonstrating autoformalization in an educational context.",
+   "idea": {
+    "problem": "LLMs generate code without formal specifications, bypassing essential problem-solving foundations.",
+    "approach": "Fine-tune Gemma 2B with LoRA on 3,000 course-specific spec examples; deploy in Canvas assistant.",
+    "result": "Fine-tuned model achieves 83.4% rubric score vs. 43.8% for base; 93.4% student satisfaction on in-scope tasks."
+   }
+  },
+  {
+   "id": "2612.20556",
+   "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+   "authors": [
+    "Hengbin Zhang",
+    "Dong Du",
+    "Erhu Feng",
+    "Ming Fu",
+    "Yubin Xia",
+    "Haibo Chen"
+   ],
+   "abstract": "Agent harnesses control what large language models (LLMs) see and what they can do on a user's machine. Bugs in a harness can silently corrupt agent reasoning and local execution. E.g., mis-paired tool results can cause repeated work that burns tokens without progress, while unrevoked tool calls can modify files after user cancellation. Preventing these failures requires async safety, a new correctness property we define for agent harnesses. However, achieving async safety is as error-prone as concurrent programming: events can mutate shared control state while a handler waits on I/O. Existing harnesses such as Pi and DeepSeek Harness have repeatedly fixed bugs that violate async safety. We observe that while harness ecosystems (e.g., UIs and plugins) are massive and evolve rapidly, the stateful core governing async safety is compact and stable, motivating a microkernel-like split between unverified harness services and a formally verified harness kernel. We present vHarness, which isolates the control logic governing async safety in a small, verified per-session kernel while host services perform I/O asynchronously. To prove async safety in Verus, we use a three-layer verification architecture that establishes interrupt-safe causal refinement for each run-to-completion kernel call, uses induction over call sequences to prove safety across asynchronous interruptions, and composes the kernel with a model of the asynchronous host. Under these rules, the composition proof extends kernel guarantees to external effects such as tool launches. We apply vHarness to Pi and DeepSeek Harness to build veriPi and veriDSH. Across both integrations, all 17,719 upstream tests pass and all 63 evaluated failure scenarios are blocked. vHarness prevents 440 of 846 (52.0%) historical bugs in Pi and DSH, and adds only ~1 ms of turn latency (<0.5% end-to-end overhead).",
+   "abs_url": "https://arxiv.org/abs/2612.20556",
+   "pdf_url": "https://arxiv.org/pdf/2612.20556v1",
+   "primary_category": "cs.OS",
+   "categories": [
+    "cs.OS"
+   ],
+   "published": "2026-12-13",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Presents vHarness, a formally verified microkernel architecture that enforces async safety guarantees for LLM agent harnesses, preventing tool-call bugs and state corruption through external verification.",
+   "idea": {
+    "problem": "Agent harness bugs silently corrupt reasoning: mis-paired tool results, unrevoked calls after cancellation",
+    "approach": "Microkernel architecture with formally verified kernel in Verus ensuring interrupt-safe causal refinement and async safety",
+    "result": "Blocks 63 failure scenarios, prevents 52% of historical harness bugs with <0.5% latency overhead"
    }
   },
   {
