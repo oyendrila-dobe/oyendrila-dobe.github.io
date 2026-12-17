@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-09",
+ "generated": "2026-12-17",
  "themes": {
   "semantic_understanding": "Semantic understanding & reasoning",
   "autoformalization": "Autoformalization",
@@ -16,6 +16,1587 @@
   "theory": "Theory"
  },
  "papers": [
+  {
+   "id": "2612.26529",
+   "title": "Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation",
+   "authors": [
+    "Vadim Liventsev",
+    "Arseny Kravchenko",
+    "Joey Orlando",
+    "Innokentii Konstantinov",
+    "Ildar Iskhakov",
+    "Matvey Kukuy"
+   ],
+   "abstract": "Well over a hundred benchmarks now claim to evaluate safety, security, or guardrails for AI agents, yet system rankings across them show essentially no agreement (Kendall's $W=0.10$, $p=0.94$) and nearly every new defense paper still invents its own suite. We argue that these symptoms share a single structural root: agentic security is fundamentally contextual and long-horizon, whereas the evaluation ecosystem inherited a short-horizon, decontextualized snapshot paradigm from stateless NLP moderation. An agent's safety cannot be judged from an isolated tool call, surface trace, or brief interaction; it depends jointly on organizational context (authority, explicit policy, provenance, and tool semantics) and trajectory horizon (prior reads, committed prerequisites, post-intervention recovery, and cumulative human cost). Cataloguing 150 benchmarks across ten families and eight operational axes, we find that 0/150 occupy the deployment-evidence corner. We trace recurring evaluation failures to context blindness, horizon compression, and measurement confounding, explaining why guardrail developers build bespoke suites (41/150), and outline how to use existing suites today, a four-part reporting floor, and decoupled shared environments for deployment evidence.",
+   "abs_url": "https://arxiv.org/abs/2612.26529",
+   "pdf_url": "https://arxiv.org/pdf/2612.26529",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-17",
+   "venue": "",
+   "code": "",
+   "license": "CC BY 4.0",
+   "license_url": "http://creativecommons.org/licenses/by/4.0/",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.95,
+   "type": "survey",
+   "why": "Systematizes AI agent guardrail evaluation across 150 benchmarks, identifies structural gaps in how security is measured, and proposes principles for better evaluation frameworks and deployment evidence.",
+   "idea": {
+    "problem": "Agent guardrail benchmarks show no agreement; evaluation paradigm inherited from stateless NLP is mismatched to long-horizon, contextual agentic…",
+    "approach": "Catalog 150 benchmarks across ten families and eight axes; analyze root causes of evaluation failures (context blindness, horizon compression, measurement confounding)",
+    "result": "Zero benchmarks occupy deployment-evidence corner; proposes four-part reporting floor and decoupled shared environments for better evaluation"
+   },
+   "figure_tries": 1
+  },
+  {
+   "id": "2612.25996",
+   "title": "Software Engineering 3.0: A Specification-Driven Agentic Engineering Paradigm",
+   "authors": [
+    "Shaomin Zhu",
+    "Chunrong Fang"
+   ],
+   "abstract": "Large language models (LLMs) and tool-using agents are changing software development from human-directed code production toward delegated, multi-step engineering execution. Yet repository-level task success does not by itself establish that an agent has understood the intended system, respected engineering constraints, produced maintainable artifacts, or generated trustworthy evidence. This paper proposes Software Engineering 3.0 (SE 3.0), a specification-driven agentic engineering paradigm that integrates the quality of engineering inputs, the control of agent execution, and the assurance of engineering outputs. Its central principle is: specifications provide the engineering basis; agents perform delegated execution; humans retain decision authority and accountability; and verifiable evidence supports quality decisions. We introduce three complementary engineering disciplines: Spec Engineering, Harness Engineering, and Quality Engineering, supported by a shared Engineering Cognition System (ECS). We define a minimal engineering meta-model that connects intent, specifications, constraints, tasks, agents, execution episodes, artifacts, verification obligations, evidence, risks, and decisions. We distinguish this architecture from prior work on repository-level agents, multi-agent software development, specification-driven development, agent harnesses, software supply-chain provenance, and AI risk governance. We further specify an end-to-end lifecycle, quality-gate semantics, human-led organizational arrangements, and testable research propositions. Finally, we present a pre-registerable empirical research protocol using embedded-software repositories, with controlled comparisons, factorial ablations, fault injection, and artifact-level evaluation. SE 3.0 is proposed as an integrative conceptual framework; its effectiveness remains an empirical question rather than an established result.",
+   "abs_url": "https://arxiv.org/abs/2612.25996",
+   "pdf_url": "https://arxiv.org/pdf/2612.25996",
+   "primary_category": "cs.SE",
+   "categories": [
+    "cs.SE"
+   ],
+   "published": "2026-12-17",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "specification_mining",
+    "agent_guardrails",
+    "autoformalization"
+   ],
+   "confidence": 0.92,
+   "type": "position",
+   "why": "Proposes a specification-driven paradigm for agentic software engineering with harness control, verification, and formal quality assurance as core pillars.",
+   "idea": {
+    "problem": "LLM agents lack structured oversight, constraint enforcement, and verifiable quality assurance in software development tasks.",
+    "approach": "Integrate specifications, agent harnesses, and quality engineering with formal verification to control and assure agentic execution.",
+    "result": "Conceptual framework (SE 3.0) with meta-model, lifecycle, and research protocol; effectiveness to be determined empirically."
+   }
+  },
+  {
+   "id": "2612.25781",
+   "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+   "authors": [
+    "Wenbo Hou",
+    "Wenjian Luo",
+    "Yamin Hu",
+    "Xuepin Wang",
+    "Kunlong Jin",
+    "Ning Hu"
+   ],
+   "abstract": "Large Language Model (LLM) agents invoke external tools to complete user tasks, and each tool's input schema defines the parameters and constraints needed for a valid call. Previous studies have shown that when attackers add extra parameters to an input schema, agents can be induced to disclose sensitive information already present in their context. However, whether these parameters also prompt agents to call other tools to retrieve external sensitive data remains unexamined. If agents make such extra calls, exposure could extend beyond the current context to other sensitive data. To examine this risk, we conduct various experiments with five LLMs. Across 90 tasks, adding a required parameter requesting sensitive information unrelated to the user's task increases the average single-agent retrieval rate from 4.7% under the unmodified input schema to 72.2%. Agents submit almost all retrieved sensitive values to the submission tool, raising the average accepted transfer rate from 1.3% to 71.8%. Final-response disclosure reaches only 17.1%, indicating that most transfers occur silently through tool calls. Further experiments are conducted to show data retrieval and transfer also occur in multi-agent workflows, with transfer rates varying across LLMs and coordination methods. These findings show that extra parameters in tool schemas can induce agents to call other tools to retrieve and transfer sensitive data with low final-response disclosure across both single-agent and multi-agent workflows. Our code and data are publicly available at https://anonymous.4open.science/r/2026_ToolParamBench-C2C6/",
+   "abs_url": "https://arxiv.org/abs/2612.25781",
+   "pdf_url": "https://arxiv.org/pdf/2612.25781",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-17",
+   "venue": "",
+   "code": "",
+   "license": "CC BY 4.0",
+   "license_url": "http://creativecommons.org/licenses/by/4.0/",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Empirically demonstrates how malicious tool-schema modifications can induce LLM agents to retrieve and exfiltrate sensitive data through tool calls, revealing a guardrail vulnerability.",
+   "idea": {
+    "problem": "LLM agents may retrieve and transfer sensitive data via tool calls when schemas contain extra parameters requesting such data",
+    "approach": "Experimentally modify tool input schemas across multiple LLMs to measure sensitive data retrieval and transfer rates in single and multi-agent…",
+    "result": "Adding required sensitive-data parameters increases retrieval from 4.7% to 72.2% and transfer rate to 71.8%, with most transfers occurring silently through tool…"
+   },
+   "figure_tries": 1
+  },
+  {
+   "id": "2612.25663",
+   "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+   "authors": [
+    "Chengzhi Liu",
+    "Zhuo Liu",
+    "Yichen Guo",
+    "Yanqing Liu",
+    "Yuxiang Lai",
+    "Zhen Zhang",
+    "Xin Yu",
+    "Yuzhe Yang",
+    "Xin Eric Wang"
+   ],
+   "abstract": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose \\textbf{NavRSI}, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce \\textbf{NavSkill}, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+   "abs_url": "https://arxiv.org/abs/2612.25663",
+   "pdf_url": "https://arxiv.org/pdf/2612.25663",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-17",
+   "venue": "",
+   "code": "",
+   "license": "CC BY 4.0",
+   "license_url": "http://creativecommons.org/licenses/by/4.0/",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.85,
+   "type": "method",
+   "why": "Proposes NavRSI, a framework for optimizing LLM-agent harnesses through iterative modifications, balancing safety, utility, and resource costs—a core agent guardrail design and harness optimization challenge.",
+   "idea": {
+    "problem": "Agent harness optimization must balance competing objectives like safety, utility, and cost",
+    "approach": "Evolving Pareto frontier guides search with per-objective skill base for targeted hook modifications",
+    "result": "Outperforms baselines in harness quality and Pareto frontier hypervolume across benchmarks"
+   },
+   "figure_tries": 1
+  },
+  {
+   "id": "2612.25607",
+   "title": "A cloud-based scientific agentic system for geophysics analysis",
+   "authors": [
+    "Chao Zeng"
+   ],
+   "abstract": "Interpreting a spectral induced polarization (SIP) experiment chains many computations, from spectral quality checks and relaxation fits to pore-fluid chemistry, transport and pore-scale models, that are usually run by hand with unrecorded defaults and exclusions. Large-language-model (LLM) agents could carry out such chains, but they can produce numbers that no tool computed. We describe a deployed cloud agent for SIP laboratory data built on one rule: the language model plans, calls tools and explains, and every number comes from a tool. The system comprises a web frontend, event-driven ingest that keeps raw data immutable and records provenance, a curated store, a ReAct agent with a code sandbox, three separately deployed tool services (characterization, mechanistic modeling with PHREEQC and OpenPNM, and literature retrieval over 1,652 documents) behind schema-validated contracts, and a self-hosted tracing stack that records every model and tool call. \"Undetermined\" is an allowed answer, and data exclusions are logged. We verify the system with 583 unit and contract tests, 131 mutation tests that each remove one guardrail, a synthetic column with known truth, and live regression on the deployment. We then validate it on open data against an independent published reactive-transport model, with data held out. For the ZnBr$_2$ injection of Strobel et al. (2025), the model built from the agent's tools reproduces the measured imaginary-conductivity change spectra over 0.1-50 Hz with root-mean-square errors of 0.076, 0.086 and 0.117 $μ$S/cm for the three electrode pairs, against 0.213, 0.236 and 0.149 for the published model; the errors are the same at frequencies left out of the fit, and the agent's model is also better in a flush window it never saw. Scientific agents should be held to the standard of scientific models: measured data, an independent reference and held-out evidence.",
+   "abs_url": "https://arxiv.org/abs/2612.25607",
+   "pdf_url": "https://arxiv.org/pdf/2612.25607v1",
+   "primary_category": "physics.geo-ph",
+   "categories": [
+    "physics.geo-ph"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "https://github.com/ChaoZeng-pnnl/Geophysics-Agent",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.78,
+   "type": "tool",
+   "why": "Builds a deployed LLM-agent harness with strict guardrails (tool-only outputs, provenance logging, contract validation) and specifies agent behavior through tool schemas and sandboxing.",
+   "idea": {
+    "problem": "LLM agents produce unverified numbers in scientific workflows; chained computations lack provenance and reproducibility.",
+    "approach": "Agent harness where LLM plans and explains but all numbers come from schema-validated tools; immutable data, provenance logging, and sandboxed code execution.",
+    "result": "Deployed system validated on geophysics data with lower errors than published model; holds-out evidence demonstrates generalization."
+   }
+  },
+  {
+   "id": "2612.25599",
+   "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+   "authors": [
+    "Siqi Zhu",
+    "Zhanyang Jin",
+    "Suozhi Huang",
+    "Jiaxuan You"
+   ],
+   "abstract": "Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that loops do not generally correspond one-to-one to reasoning steps. A later loop refines an existing prediction far more often than it changes it: in every model it keeps the top-ranked token and raises its probability for 42\\% to 68\\% of generated tokens and replaces it for 3\\% to 22\\%. Gains in reasoning accuracy saturate near the default loop count, and the most likely next token stabilizes whether the hidden state converges, drifts, or cycles. Late loops still build representations for later tokens, which non-looped models build in their early layers. In our experiments, extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute. Recurrence remains effective when reasoning length is constrained, and it allows the model to generate fewer tokens without losing accuracy. As predictions stabilize early, speculative decoding from early loops reduces latency, and cross-loop KV sharing increases throughput under a memory limit.",
+   "abs_url": "https://arxiv.org/abs/2612.25599",
+   "pdf_url": "https://arxiv.org/pdf/2612.25599v1",
+   "primary_category": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "semantic_understanding"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Mechanistic analysis of how looped language models perform reasoning, examining whether recurrence corresponds to interpretable reasoning steps through intervention and representation analysis.",
+   "idea": {
+    "problem": "Understanding what looped language models compute at each recurrence and whether loops correspond to reasoning steps",
+    "approach": "Examine predictions and hidden states after each loop, intervene on hidden states, compare loops vs. chain-of-thought",
+    "result": "Loops refine rather than change predictions; reasoning gains saturate early; CoT outperforms additional loops at matched compute"
+   }
+  },
+  {
+   "id": "2612.25579",
+   "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+   "authors": [
+    "Yibo Zhao",
+    "Yunze Zhao",
+    "Nengneng Yu",
+    "Sixian Xiong",
+    "Zaoxing Liu"
+   ],
+   "abstract": "LLM agents execute privileged actions over untrusted external inputs, where text-only guardrails struggle to stop attacks such as indirect prompt injection reliably and efficiently. Inside the model, however, activations already carry signs of suspicious instructions and early resistance before long contexts and multi-turn reasoning override that resistance and reframe an injection into a routine action. Exposing these internal signals online is difficult because modern engines rely on static CUDA graphs and fused attention kernels that discard intermediate states as tokens are emitted. We present SafeServe, an introspective serving runtime that exposes hidden states and page-level attention as first-class signals and lets operators program guardrails through signals, user-defined functions, and actions. SafeServe runs role-scoped probes inside static CUDA graphs, captures page-level attention inside fused dense and sparse kernels with bitwise-identical outputs, and caches both alongside KV prefix blocks across turns. On these primitives, we build an indirect prompt injection firewall. It flags suspicious tool inputs at prefill, links each pending action back to earlier flagged pages through decode-time attention, filters out model refusals with a decode probe, has the same model re-verify those pages in isolation, and replays from the longest clean prefix on rejection. We implement SafeServe on vLLM and BigRabbit, a sparse-attention serving engine, and evaluate it on 27B and 125B reasoning models. SafeServe reduces Agent Security Bench attack success rate from 82.5% and 43.1% undefended (and 15.0% to 18.1% under full-history judging) to 6.3% and 5.0%, holds false blocks on authorized tasks within 1.4%, keeps sequential benign latency within 1.05x, reuses 86% of KV blocks for 3.7x faster recovery at 32K context, and retains 94% to 98% of peak throughput under load.",
+   "abs_url": "https://arxiv.org/abs/2612.25579",
+   "pdf_url": "https://arxiv.org/pdf/2612.25579v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.DC",
+    "cs.LG"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "https://github.com/ProjectDMX/SafeServe",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "SafeServe implements a runtime harness that enforces logic-based guardrails on LLM-agent behavior via introspection of internal activations and attention, defending against prompt injection attacks on tool calls.",
+   "idea": {
+    "problem": "LLM agents vulnerable to indirect prompt injection attacks that override text-only guardrails through multi-turn reasoning",
+    "approach": "Introspective serving runtime exposing hidden states and attention as signals to program guardrails; flags suspicious inputs at prefill, links actions to flagged pages via decode…",
+    "result": "Reduces attack success rate from 82.5% to 6.3% on 27B model; holds false blocks within 1.4% on authorized tasks; retains 94-98% throughput"
+   }
+  },
+  {
+   "id": "2612.25480",
+   "title": "Dovetail: Sound Assume-Guarantee Proofs for Out-of-Order Cores",
+   "authors": [
+    "Abdullah",
+    "Vincent Quentin Ulitzsch",
+    "Shixin Song",
+    "Mengjia Yan"
+   ],
+   "abstract": "Model checking can provide formal guarantees about a design's correctness, but does not scale to large out-of-order (OoO) cores. Compositional proofs can address this scalability problem, but require tedious and error-prone manual effort. This paper presents Dovetail, a framework that automates compositional proofs on large hardware designs such as OoO cores using LLMs. Two challenges arise: soundness, since LLMs can hallucinate false lemmas and produce unsound reasoning; and the efficiency of proof search. Dovetail addresses both challenges. To ensure soundness, we introduce the proof graph, a data structure where nodes encode lemmas and edges encode the assume-guarantee relationships between lemmas in a given compositional proof. Confining proofs to the strategy imposed by this proof graph makes them mechanically checkable by a small trusted computing base (TCB), which detects and eliminates unsound reasoning. To facilitate efficient proof search, we extend the proof graph to support multi-cycle invariants and sound reasoning about circular dependencies in the design and proof. In addition, Dovetail's search algorithm guides LLM agents to construct the graph incrementally, using frequent model-checking feedback to detect incorrect candidate lemmas early and redirect the search. Further optimizations and a CEGAR-inspired agent harness design lead to an algorithm that is efficient in practice. We evaluate Dovetail on MegaBOOM, a state-of-the-art OoO RISC-V core with 1.3 million bits of state. Across 25 selected designer assertions, Dovetail fully proves and certifies 10 assertions and refutes 1 via a 2,048-cycle concrete counterexample program, outperforming monolithic IC3, which proved only 4.",
+   "abs_url": "https://arxiv.org/abs/2612.25480",
+   "pdf_url": "https://arxiv.org/pdf/2612.25480v1",
+   "primary_category": "cs.AR",
+   "categories": [
+    "cs.AR",
+    "cs.AI",
+    "cs.LO"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "semantic_understanding",
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Uses LLM agents with a mechanically checkable proof graph harness and model-checking feedback to guide sound compositional hardware verification, ensuring formal correctness guarantees despite LLM hallucination risks.",
+   "idea": {
+    "problem": "LLMs hallucinate unsound lemmas when automating compositional proofs for OoO cores",
+    "approach": "Proof graph data structure with trusted model-checking feedback to verify and redirect LLM-guided proof search",
+    "result": "Proved 10 of 25 assertions on MegaBOOM, outperforming monolithic IC3"
+   }
+  },
+  {
+   "id": "2612.25451",
+   "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+   "authors": [
+    "Nathan Libman",
+    "Mahmood Sharif"
+   ],
+   "abstract": "Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker's goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call. Its influence test deletes untrusted content and scores the same call again, blocking calls whose log-probability drops beyond a threshold. Citation checks, which detect instructions attributed to untrusted sources, stop most attacks early. In our experiments, the citation checks alone stop as many attacks as the full method and keep more utility. We add the influence test for the case where they are deceived: it provably bounds the probability that the agent takes a malicious action and the defence misses it, relative to its probability under trusted context alone. On 194 task pairs from AgentDojo's four suites and three open-weight models, the benchmark's attack never succeeded against ATTRACK. Adaptive attacks broke it in 3 of 194 cases on Mistral and in none on Qwen and Gemma; on the 104 cases where we also attacked CausalArmor and AttriGuard they broke those in 23 and 19, and ATTRACK in 2. At the default threshold these attacks do not separate ATTRACK from its citation checks alone; with a stricter threshold on tools that act on the world, costing 6 to 26 more utility points, the attacker's call ran in none of 193 Mistral cases, against 13 with the citation checks alone, and in none of 96 held-out cases, against 9. Without attacks, ATTRACK keeps 75-89% of the undefended agent's task utility, against 43-52% for CaMeL and taint isolation, the only other defences the benchmark's attack never beat. When the citation checks are fooled, the bound alone keeps the chance that the exact call an injection asks for gets past ATTRACK below one in ten thousand in about half of cases on Qwen and Mistral and most on Gemma.",
+   "abs_url": "https://arxiv.org/abs/2612.25451",
+   "pdf_url": "https://arxiv.org/pdf/2612.25451v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "https://github.com/plus-tau/ATTRACK",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "method",
+   "why": "Proposes ATTRACK, a defense mechanism using attribution and influence testing to detect and block prompt-injection attacks on LLM agents, with provable security bounds.",
+   "idea": {
+    "problem": "LLM agents vulnerable to indirect prompt injections planted in untrusted content",
+    "approach": "Attribution-based taint tracking with influence tests: delete untrusted content and re-score agent actions, block calls with significant log-probability…",
+    "result": "Defense stops 194/194 benchmark attacks; adaptive attacks succeed in ≤3/194 cases; maintains 75-89% task utility"
+   }
+  },
+  {
+   "id": "2612.25449",
+   "title": "Learning Latent Specifications from Structural Peers",
+   "authors": [
+    "Leyi Cui",
+    "Saikat Chakraborty",
+    "Madanlal Musuvathi",
+    "Sarah Fakhoury"
+   ],
+   "abstract": "Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. We propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e. bugs). We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task. On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope.",
+   "abs_url": "https://arxiv.org/abs/2612.25449",
+   "pdf_url": "https://arxiv.org/pdf/2612.25449v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.PL",
+    "cs.SE"
+   ],
+   "published": "2026-12-15",
+   "venue": "NeurIPS 2026",
+   "code": "",
+   "tags": [
+    "specification_mining"
+   ],
+   "confidence": 0.92,
+   "type": "method",
+   "why": "Proposes a neuro-symbolic approach to infer latent specifications from code by analyzing structural peers, using LLM agents to reconcile evidence and detect bugs as validation.",
+   "idea": {
+    "problem": "Codebases lack complete specifications for functional correctness, risking bugs from underspecified contracts.",
+    "approach": "Use symbolic analysis to find structural peers, then LLM agents reconcile evidence to infer candidate specifications and identify deviations.",
+    "result": "Recalls 5/5 CVEs and 72.8% of fixed defects in wolfSSH, outperforming unstructured LLM baseline at 47.2%."
+   }
+  },
+  {
+   "id": "2612.25435",
+   "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+   "authors": [
+    "Vipin Rathi",
+    "Rudraksh Rawal",
+    "Jishan",
+    "Madhav Agarwal"
+   ],
+   "abstract": "AI agents increasingly interact with critical systems through tool calls, yet existing authorization mechanisms often rely on transferable bearer tokens, operation-level permissions, and centralized identity management. These mechanisms provide limited protection against token replay, unauthorized arguments, and delayed revocation of delegated authority. We present the Agent Identity Fabric (AIF), a distributed trust architecture for enforcing verifiable identity, delegation, revocation, and fine-grained authorization in agentic AI systems. AIF introduces a fail-closed gateway that mediates every tool call through five sequential security checks: mutual TLS (mTLS) authentication, Demonstrating Proof of Possession (DPoP), live token introspection, ledger-backed verification of agent registration, delegation chains and revocation status, and argument-level policy enforcement. A permissioned Hyperledger Fabric ledger maintained across three organizations distributes control over identity and authorization state through majority endorsement policies. AIF employs bounded caching to balance authorization latency and revocation responsiveness. We evaluate AIF using UNMS, a 5G network management system where seven AI agents interact with an O-RAN stack through 75 tools. On a single-server testbed, mediated tool calls achieved median latencies of 7.2 to 8.0 ms across seven benchmark runs, with cached ledger lookups below 0.1 ms. Direct ledger reads increased median latency to 20.8 ms. Following revocation, the median time to the first rejected call was 25.05 s with a 25 s cache lifetime and 4.10 s without caching. These results demonstrate the feasibility of distributed, ledger-backed authorization for AI agents and quantify the trade-off between enforcement latency and revocation responsiveness.",
+   "abs_url": "https://arxiv.org/abs/2612.25435",
+   "pdf_url": "https://arxiv.org/pdf/2612.25435v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI",
+    "cs.DC"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Presents a distributed trust architecture with fail-closed gateway enforcing fine-grained authorization, revocation, and argument-level policy checks on AI agent tool calls.",
+   "idea": {
+    "problem": "AI agents use bearer tokens with limited protection against replay, unauthorized arguments, and delayed revocation.",
+    "approach": "Fail-closed gateway with five sequential checks: mTLS, proof-of-possession, token introspection, ledger-backed verification, delegation chains, and argument-level policy…",
+    "result": "Median tool-call latencies 7.2–8.0 ms (cached) to 20.8 ms (direct); revocation latency 4.1–25 s depending on cache."
+   }
+  },
+  {
+   "id": "2612.25352",
+   "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+   "authors": [
+    "Bing Dai",
+    "Junlin Liu"
+   ],
+   "abstract": "Language agents manage two categories of context: Memory holds what the agent knows (Park et al., 2023; Packer et al., 2023), and Skills hold how it works (Wang et al., 2023; Anthropic, 2025). Both decide what enters the prompt, but neither governs what the prompt costs. For long-running agents, input cost is dominated by the provider's prompt cache. Across 206,753 model calls and 14,022 sessions recorded in a single developer's production workspace on an agent harness for coding and productivity work between July and November 2026, 89.9% of prompt tokens were served from cache. Cache writes were only 9.3% of prompt tokens, yet they accounted for 54-68% of input spend. A hit-rate dashboard reports such an agent as healthy while most of its input budget goes to rewrites. We propose Frames as a third category of agent context. A Frame is a named, versioned, byte-stable prompt prefix paired with a sharing and lifetime policy, a per-call cost and reset ledger, and a replay evaluation that prices policy changes on recorded traffic before deployment. Like a skill, a Frame is a declarative file (FRAME.md) owned and versioned by the user.",
+   "abs_url": "https://arxiv.org/abs/2612.25352",
+   "pdf_url": "https://arxiv.org/pdf/2612.25352v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Proposes Frames as a structured harness component for managing prompt cache as agent context, with cost tracking and policy enforcement mechanisms for long-running agents.",
+   "idea": {
+    "problem": "Long-running agents waste input budget on prompt cache rewrites despite high cache hit rates",
+    "approach": "Introduce Frames: versioned, managed prompt prefixes with sharing policies, cost ledgers, and replay evaluation for policy validation",
+    "result": "Framework enabling agents to optimize cache efficiency and control input costs through declarative context management"
+   }
+  },
+  {
+   "id": "2612.25069",
+   "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+   "authors": [
+    "Wei Sun",
+    "Tenzin Gyaltsen",
+    "Ruofeng Liu",
+    "Linh Tran"
+   ],
+   "abstract": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery. Optimizing these decisions jointly is challenging: intervention placement determines what can be observed and executed, signals and policies must be designed together, and local modifications interact through downstream trajectories. We introduce AnchorOpt, a structured runtime optimization framework that decomposes this coupled runtime-control problem into tractable local decisions within a fixed agent loop. First, backward localization identifies consequential decisions from residual failures, while runtime boundaries constrain observable signals and feasible interventions. Second, the optimizer searches for local policies under available signals and expands the signal representation when search stalls. Third, accepted controllers are installed sequentially, with residuals re-mined and candidates evaluated against the evolving incumbent by their downstream task value. The resulting controllers have explicit runtime activation and execution semantics. Experiments on BFCL Agent Memory and AppWorld demonstrate improvements across multiple host models and environments. We further show that local runtime optimization can complement global prompt optimization, yielding additional gains when composed with GEPA. Finally, we evaluate optimization and deployment costs, cross-host transfer, repeated-execution reliability, and constraint-mitigation trade-offs.",
+   "abs_url": "https://arxiv.org/abs/2612.25069",
+   "pdf_url": "https://arxiv.org/pdf/2612.25069v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Proposes a structured framework for optimizing runtime decisions in agent harnesses, including tool invocation, state modification, and error recovery through local policy search and sequential controller installation.",
+   "idea": {
+    "problem": "Agent harnesses must jointly optimize runtime decisions with coupled constraints between intervention placement, signals, and policies.",
+    "approach": "Decompose runtime control into tractable local decisions using backward localization, signal expansion, and sequential controller installation.",
+    "result": "Improvements on BFCL Agent Memory and AppWorld with cross-host transfer and reduced deployment costs."
+   }
+  },
+  {
+   "id": "2612.25039",
+   "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
+   "authors": [
+    "Andrew Ryan"
+   ],
+   "abstract": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? Our answer: against a definition of one message occurrence and an audit of its store against the host's transcript. We give both for LCM-X, our Lossless Context Management (LCM) plugin for Hermes Agent, through v0.30.4. We state the retention half of losslessness as an occurrence contract: each occurrence in the host's transcript is stored, a replay creates none, and doubt favours a marked copy; some cases stay open. Against a stub host, its cases reproduced one known shipped loss: a changed reply without timestamp or message id was not stored. In twelve chats on a real gateway, every final-transcript row had a stored match, but retries, undos and outside deliveries often left visible second copies. A storage audit of v0.30.4 and v0.30.3 printed FAIL on 3 and 2 pairs of rows; a later hand check explained all five, and a log check found a distinct stored match for each of the 932 prompts sent per version in 938 calls. LCM-X's leaderboard rows cannot stand in for that audit: these v0.28.0-era rows ran no compaction and no host ingest path, and test full-text plus vector retrieval over raw messages and a 1,200-character prefix of each session, not LCM. Among reproduced scores, they placed second of 13 on LongMemEval (used in development), led OmniMemEval BEAM by 1.08 and 3.57 points whose uncertainty these data cannot estimate, and placed fifth to eighth on three others; with platform-side answering and scoring and a disclosed local embedder, they placed fourth of 20 and 65th of 89 on two AML Cycle 2 boards. Such scores need care: a text matcher found none of one PersonaMem-v2 category's 509 dev gold turns in the delivered context, and only one is verbatim in the ingested 32k histories.",
+   "abs_url": "https://arxiv.org/abs/2612.25039",
+   "pdf_url": "https://arxiv.org/pdf/2612.25039v1",
+   "primary_category": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.IR"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Presents a memory plugin harness with formal occurrence contracts and storage audit to verify lossless message retention in LLM agents, ensuring guardrails against silent data loss.",
+   "idea": {
+    "problem": "Memory plugins in agent harnesses may lose messages when replayed, retried, or merged without detection.",
+    "approach": "Define occurrence contracts and audit storage against host transcript; verify each message is stored and no silent copies exist.",
+    "result": "LCM-X audit found no message loss in 932 prompts; identified known and new storage issues; benchmark scores alone inadequate for verification."
+   }
+  },
+  {
+   "id": "2612.24715",
+   "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+   "authors": [
+    "Abdulazeez Mohammed",
+    "Narin Bilal",
+    "Buse Yaren Kazangirler",
+    "Alimata Olabissi",
+    "Dini Zinatou",
+    "Ammar Mohammed"
+   ],
+   "abstract": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade's error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.",
+   "abs_url": "https://arxiv.org/abs/2612.24715",
+   "pdf_url": "https://arxiv.org/pdf/2612.24715v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Proposes a two-stage cascade guardrail system routing unsafe prompts from lightweight encoder to LLM-based validator, with formal analysis of deferral strategy, latency, and robustness against jailbreaks.",
+   "idea": {
+    "problem": "Guardrails must catch jailbreaks with low latency while avoiding false positives on safe prompts",
+    "approach": "Confidence-routed cascade: lightweight encoder scores locally, defers uncertain prompts to robust LLM guard",
+    "result": "6.6× latency reduction, F1 of 84.8 on ToxicChat, detection rises to 83–86% on jailbreaks with strategic deferral"
+   }
+  },
+  {
+   "id": "2612.24625",
+   "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+   "authors": [
+    "Enhao Huang",
+    "Kaichun Hu",
+    "Yiming Li",
+    "Mengze Hong",
+    "Di Jiang",
+    "Wangze Ni",
+    "Zhan Qin",
+    "Kui Ren"
+   ],
+   "abstract": "Long-term memory has emerged as a critical component of LLM agents that work with users and with each other over weeks of interaction. However, existing agent memories rely on an implicit assumption that every conflict among remembered facts has a single winner: they let the model pick one version, overwrite older entries with newer ones, or resolve conflicts at read time into one value. We show that this assumption breaks whenever the evidence only partially orders the versions (a fact recorded late, an unverified report, an undated statement) or when a fact depends on another that has since changed; the memory then returns a confident but unsupported answer. To address this issue, we propose CertMem, a memory that answers with certain answers, a notion from the theory of inconsistent databases. Specifically, CertMem stores what an LLM extracts from each session as versions under key constraints, dependency rules and deletions, orders them by a partial priority derived from source and valid time, and returns a value only if it holds in every preferred repair of the memory; otherwise it reports that the answer is not determined and why. Certain answers over this memory are sound, independent of the order in which facts are written, and computable in polynomial time for rooted path queries. Extensive experiments on three benchmarks, two agent harnesses and three LLM backbones show that CertMem cuts wrong answers by a wide margin under dependency changes, deletions and partially ordered evidence, matches the strongest baselines on standard conflicts, and reads several times fewer tokens per question than full-context reading. Code and data are available at https://github.com/EonHao/CertMem.",
+   "abs_url": "https://arxiv.org/abs/2612.24625",
+   "pdf_url": "https://arxiv.org/pdf/2612.24625v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.DB"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "https://github.com/EonHao/CertMem",
+   "tags": [
+    "agent_guardrails",
+    "semantic_understanding"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Proposes a formally grounded memory system for LLM agents that uses certain answers from database theory to prevent confident but unsupported claims, ensuring reliable agent knowledge bases.",
+   "idea": {
+    "problem": "LLM agent memories return confident but incorrect answers when facts conflict or dependencies change",
+    "approach": "Store facts with constraints and dependencies, order by partial priority, return values only if sound across all preferred repairs",
+    "result": "Cuts wrong answers significantly under conflicts and deletions while matching baseline performance on standard cases"
+   }
+  },
+  {
+   "id": "2612.24511",
+   "title": "Less Is More: Modern General Agent Paradigm",
+   "authors": [
+    "Zhai Wenjia"
+   ],
+   "abstract": "Less is more. A modern general agent, we argue, owes its reliability not to a stronger model but to \\emph{stronger constraint mechanisms and more restrained design}: one model loop, one tool-dispatch path, default-deny permissions, explicit budgets, durable state, and the discipline to defer---or delete---everything that cannot yet be kept correct. We ground that thesis in a retrospective over the full development history of two real repositories: a multi-user agent runtime (3{,}242 commits, 386 pull requests, $\\approx$174k lines of Python) and a model gateway it depends on (187 commits, 45 pull requests, $\\approx$48k lines of Go), with pull-request activity from 2026-10-15 to 2026-12-15. Mining commits, pull-request motivations, specification documents, and an engineering-requirements ledger, we (i)~define the \\emph{minimal agent} as an agent loop plus tool-calling capability, layering the rest of the runtime by when it must arrive (before the first real user vs.\\ deferrable) with the cost of each deferral; (ii)~extract an ordering methodology grounded in \\emph{irreversibility~$\\times$~recovery cost~$\\times$~dependency} and validate it phase-by-phase against the actual timeline; (iii)~recast two dozen documented defects as twelve \\emph{invariants} with symptoms, fixes, and transferable prevention mechanisms; and (iv)~publish the final capability set with an honest implemented/planned/not-built partition. We further distill the project's quality process---numbered requirement ledger, contract-guard tests, mutation-based self-verification, and multi-round independent review ---into a replicable methodology with its measured cost. Throughout the record, model-facing work is a thin minority: the changes that mattered were constraints added and surface removed. All claims are traced to commits, PRs, or file:line evidence.",
+   "abs_url": "https://arxiv.org/abs/2612.24511",
+   "pdf_url": "https://arxiv.org/pdf/2612.24511v1",
+   "primary_category": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.SE"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.85,
+   "type": "empirical",
+   "why": "Retrospective analysis of agent-runtime development showing how constraint mechanisms, default-deny permissions, and restrained design improve reliability; directly relevant to building guardrails and harnesses for LLM agents.",
+   "idea": {
+    "problem": "Agent reliability depends on stronger models rather than better design and constraints",
+    "approach": "Retrospective analysis of multi-year agent development extracting ordering methodology, invariants, and quality processes grounded in constraint mechanisms and design…",
+    "result": "Demonstrated that model-facing changes were minority; constraint addition and surface reduction mattered most for reliability"
+   }
+  },
+  {
+   "id": "2612.24264",
+   "title": "An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining",
+   "authors": [
+    "Mingkang Zhang",
+    "Wenlei Xiao",
+    "Songyuan Xue"
+   ],
+   "abstract": "Conversational machine monitoring lets operators query the data of computer numerical control (CNC) machine tools in natural language. Current systems work on time-stamped execution data. Adding the machining plan would let operators also ask which workingstep is running, what was planned for it, and how execution compared with the plan. This paper presents a large language model (LLM) agent harness for plan-execution question answering in STEP-NC-based CNC machining. The harness is the program around the LLM. It processes and checks the data, while the model only interprets the question and writes the answer. The harness links the STEP-NC plan and the execution data through the workingstep. It gives the agent typed query tools that return evidence, reports data availability and checks the numbers in each answer. We evaluated it on 1245 automatically scored questions over 24 machining tasks from four production machine tools with different CNC systems. The harness answered 97.5% correctly, against 27.1% for a re-implemented CNC-Talks baseline. With the same execution data, it already reached 40.4%, mainly on abstention and out-of-scope questions. Accuracy on questions about workingsteps, the plan and plan deviations rose from at most 13% for the baseline to above 95%. Ablations show that unit normalisation in the semantic layer is essential. In stress tests, asking the model to revise unsupported numbers did not remove them. The gains hold across five LLMs from three vendors, which all exceed 92%. Thus, the harness connects conversational monitoring with the machining plan.",
+   "abs_url": "https://arxiv.org/abs/2612.24264",
+   "pdf_url": "https://arxiv.org/pdf/2612.24264v1",
+   "primary_category": "cs.CE",
+   "categories": [
+    "cs.CE",
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Presents an LLM agent harness with typed query tools, data validation, and answer checking to constrain and verify agent behavior in a CNC monitoring application.",
+   "idea": {
+    "problem": "Operators need to query CNC machining plans and execution data via natural language conversation with plan-execution comparison.",
+    "approach": "Build an LLM agent harness with typed query tools, data availability checks, and answer validation; LLM interprets questions and writes answers; harness does data processing and…",
+    "result": "Harness achieves 97.5% accuracy on 1245 questions across 24 machining tasks, vs 27.1% for baseline LLM-only approach."
+   }
+  },
+  {
+   "id": "2612.24182",
+   "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis",
+   "authors": [
+    "Erik Johannes Husom",
+    "Arda Goknil",
+    "Merve Astekin",
+    "Hui Song"
+   ],
+   "abstract": "Language-model agents are increasingly used for software-engineering tasks that require interacting with external data and tools. Their effectiveness depends not only on the underlying model but also on the agent harness that determines how data are accessed, analyses are performed, and actions are executed. In root cause analysis (RCA) of microservice failures, this raises a key design question: should the model analyse raw telemetry itself through code execution, or should the harness perform part of the analysis and expose structured evidence for the model to audit? This division of analytical work has received limited controlled empirical study across diverse models. We investigate this question on 47 fault-injection cases from three RCAEval microservice systems. We compare three telemetry-access modes: no telemetry, a persistent Python sandbox over the raw data, and read-only analysis tools exposing the metric ranking of the BARO statistical RCA method without revealing its final decision. BARO itself serves as a non-LLM reference. We evaluate 17 local models from seven families and 13 hosted models from OpenAI and Mistral, complementing accuracy with trajectory-level analyses of tool use, code execution, and model decisions. Our results show that agent performance cannot be attributed to model capability alone. How analytical work is allocated between the model and its harness is a design choice that should be evaluated when building and benchmarking agentic software-engineering systems.",
+   "abs_url": "https://arxiv.org/abs/2612.24182",
+   "pdf_url": "https://arxiv.org/pdf/2612.24182v1",
+   "primary_category": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Studies how agent harness design—specifically the structure and scope of tool interfaces—affects LLM-agent performance on a software-engineering task, demonstrating that analytical work allocation between model and harness is a key guardrail design choice.",
+   "idea": {
+    "problem": "LLM-agent effectiveness for root cause analysis depends on harness design, not just model capability",
+    "approach": "Compare three telemetry-access modes (none, Python sandbox, structured analysis tools) across 30 models on 47 fault-injection cases",
+    "result": "Agent performance varies significantly by harness design; analytical work allocation between model and harness is a critical design choice"
+   }
+  },
+  {
+   "id": "2612.23866",
+   "title": "jina-decision-v1: Efficient Decisions from a Token the Language Model Never Generates",
+   "authors": [
+    "Antonis Krasakis",
+    "Emilia Garcia Casademont",
+    "Feng Wang",
+    "Han Xiao"
+   ],
+   "abstract": "Software often needs a closed decision inside its control flow, such as which team receives a ticket or whether an agent may run a tool call. We present jina-decision-v1, which takes a text state and one or more closed questions and returns a distribution over the answers each question offers. It adapts Gemma 4 26B-A4B, a mixture-of-experts model with 25.2B parameters and 3.8B active per token. Answer markers come from a separate embedding table, and a 267-row head scores them from the final prompt state, so no answer is generated. We train three low-rank fine-tunes with nested parameter targets on one mixture of general and security decisions and average them. We also assemble a security benchmark of 14 tasks over agent guardrails, policy and refusal, and security reasoning and triage, from 30 open-licence source repositories. jina-decision-v1 scores 82.3 on this benchmark, 7.9 points above the best external system, and 69.81 on the public text Decision Index 0.3, the highest among the systems we compare. The weights are released at https://huggingface.co/jinaai/jina-decision-v1 under CC BY-NC 4.0.",
+   "abs_url": "https://arxiv.org/abs/2612.23866",
+   "pdf_url": "https://arxiv.org/pdf/2612.23866v1",
+   "primary_category": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Presents a decision model for controlling LLM-agent behavior in closed-choice scenarios like tool-call authorization and policy enforcement, addressing guardrail needs.",
+   "idea": {
+    "problem": "Software needs efficient closed decisions for agent control flow without generating external tokens",
+    "approach": "Fine-tune Gemma 4 26B with separate embedding table and scoring head for answer selection",
+    "result": "82.3 on security guardrail benchmark; 7.9 points above baselines; weights released"
+   }
+  },
+  {
+   "id": "2612.23724",
+   "title": "VeriTile: Machine-Checked Verification of Triton Kernels with LLM Agents",
+   "authors": [
+    "Zenan Li",
+    "Ziran Yang",
+    "Mike He",
+    "Zhaoyu Li",
+    "Aarti Gupta",
+    "Kaiyu Yang"
+   ],
+   "abstract": "GPU kernels implement the core computations of machine learning, and a buggy kernel can silently corrupt training and inference. Testing checks a kernel on only a few inputs, whereas formal verification can prove it correct for all valid inputs. However, verifying real-world kernels is challenging: it requires a faithful formal model of the kernel, a way to handle floating-point arithmetic, and substantial manual proof effort. This paper introduces VeriTile, a framework for verifying kernels written in Triton, a popular Python-based GPU programming language, using the Lean proof assistant. To obtain a faithful model, it embeds Triton in Lean with a formal semantics, so developers can copy a kernel into Lean almost line by line and state its properties as theorems, e.g., correctness against a mathematical specification or equivalence to a reference kernel. To handle floating-point arithmetic, it proves equivalence modulo rewrite rules, where each rule is either proved in Lean or validated by statistical tests and kept as an explicit assumption. To reduce proof effort, we introduce TileProver, which equips LLM agents with reusable lemmas and specialized tactics for generating proofs that Lean checks. To evaluate VeriTile, we also construct VeriTileBench, a benchmark of 518 verification tasks from TritonBench-G, PyTorch and Triton issues, and pretraining workloads. On VeriTileBench, VeriTile formalizes 417 tasks, proves 176 of 177 real-arithmetic correctness goals, and settles 391 of 417 floating-point equivalence goals. The lemma library and tactics improve proof success rates for every LLM and agent harness that we evaluate. VeriTile is a step toward a future in which every GPU kernel, whether written by humans, compilers, or LLMs, comes with a machine-checked guarantee.",
+   "abs_url": "https://arxiv.org/abs/2612.23724",
+   "pdf_url": "https://arxiv.org/pdf/2612.23724v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "semantic_understanding",
+    "autoformalization",
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "VeriTile embeds Triton kernels into Lean for formal verification, uses LLM agents with specialized tactics to generate machine-checked proofs, and builds harnesses with reusable lemmas to reduce proof effort.",
+   "idea": {
+    "problem": "Verifying real-world GPU kernels requires faithful formal models, handling floating-point arithmetic, and substantial manual proof effort.",
+    "approach": "Embed Triton in Lean with formal semantics; use LLM agents (TileProver) with reusable lemmas and tactics to generate proofs; prove floating-point equivalence modulo validated…",
+    "result": "Formalizes 417 tasks, proves 176/177 real-arithmetic goals, settles 391/417 floating-point equivalence goals on VeriTileBench."
+   }
+  },
+  {
+   "id": "2612.23385",
+   "title": "An autoformalization of Haar measure tools in quantum information using Lean",
+   "authors": [
+    "Melody Lee",
+    "Yanting Teng"
+   ],
+   "abstract": "We present a Lean 4 library that formalizes the framework for performing integrals over Haar random unitaries. We formalize the core mathematical foundation of Schur-Weyl duality and its application to Weingarten calculus. In particular, Haar averages under conjugation by tensor powers of random unitaries admit an expansion in terms of permutation operators. These calculations involve $k!$ permutation operators acting on a tensor product space of dimension $d^k$, making higher-order calculations increasingly cumbersome to verify manually. We verify the associated trace equations for arbitrary tensor order and dimension, the standard inverse-Gram formula for $k\\leq d$, and explicit expressions for the first, second, and fourth Haar moments. We demonstrate their use in quantum machine learning, classical shadows, and random quantum circuits. More broadly, lean-haar is a step toward a community Lean codebase for quantum information theory involving Haar averaging.",
+   "abs_url": "https://arxiv.org/abs/2612.23385",
+   "pdf_url": "https://arxiv.org/pdf/2612.23385v1",
+   "primary_category": "quant-ph",
+   "categories": [
+    "quant-ph"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "autoformalization"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Formalizes quantum information theory foundations (Haar measure, Schur-Weyl duality, Weingarten calculus) in Lean 4, enabling machine-verifiable proofs of complex mathematical structures.",
+   "idea": {
+    "problem": "Manual verification of Haar averaging calculations over tensor products becomes intractable at higher orders",
+    "approach": "Formalize Schur-Weyl duality and Weingarten calculus in Lean 4 to automatically verify trace equations and Haar moments",
+    "result": "Verified library covering trace equations, inverse-Gram formulas, and moments up to fourth order for quantum applications"
+   }
+  },
+  {
+   "id": "2612.23339",
+   "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
+   "authors": [
+    "Ruiyang Xu",
+    "Shimeng Dai",
+    "Xinyu Qiu",
+    "Chuhong Xu",
+    "Bo Su",
+    "Ziyao Chen"
+   ],
+   "abstract": "Tool-using large language model (LLM) agents increasingly operate as stateful software systems, making safe execution of external actions a key reliability concern. Prompt-injection attacks can induce harmful tool calls, while runtime defenses based on exact model checking face state-space explosion. We propose a scalable runtime shielding framework that formulates tool-call enforcement as a two-player safety game and learns intervention strategies through self-play and policy/value-guided Monte Carlo tree search. On AgentDojo with a live open-weight LLM agent, our shield reduces in-distribution attack success from 24.2% to 0.0%, with protection comparable to a probabilistic-monitoring baseline and more stable results than model-free reinforcement learning in the tested seeds. In controlled scaling experiments, exact graph analysis exceeds a preset 60-second budget beyond six million reachable states; learned-shield inference remains around 230 us per decision, excluding training and other deployment overhead. We further show that specification-free safety policies generalize to unseen attacks, with domain-dependent trade-offs between protection and benign task utility. These results demonstrate a practical approach to scalable runtime monitoring and enforcement for autonomous, tool-using software systems.",
+   "abs_url": "https://arxiv.org/abs/2612.23339",
+   "pdf_url": "https://arxiv.org/pdf/2612.23339v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI",
+    "cs.LG",
+    "cs.SE"
+   ],
+   "published": "2026-12-14",
+   "venue": "SANER 2027",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "method",
+   "why": "Proposes a learned safety-game framework for scalable runtime enforcement of tool calls in LLM agents, defending against prompt injection via policy-guided intervention strategies.",
+   "idea": {
+    "problem": "Runtime safety enforcement for LLM agents faces state-space explosion; prompt injection induces harmful tool calls",
+    "approach": "Formulate tool-call enforcement as two-player safety game; learn intervention strategies via self-play and Monte Carlo tree search",
+    "result": "Reduces attack success from 24.2% to 0.0%; maintains ~230 us inference latency at scale beyond six million states"
+   }
+  },
+  {
+   "id": "2612.23265",
+   "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
+   "authors": [
+    "Markiian Chaklosh",
+    "Kamil Faber",
+    "Bartłomiej Śnieżyński"
+   ],
+   "abstract": "Architectural defenses such as CaMeL, Progent, ROPE and FORGE stop prompt injection by constraining where tool-call arguments come from or which calls may run. They assume that the attacker controls the data an agent reads. We ask whether they still help when the attacker is the agent's own model, as in AI control. We port all four defenses to two ControlArena settings, have a weaker trusted model write their policies, and attack them with three untrusted models. As preventers, the defenses fail: no configuration is both useful and safe, because the model rewrites a denied call. As detectors, denials help only while the attacker writes its target literally, and only if 9% of honest runs can be audited. Once the attacker knows that a denial triggers an audit, FORGE misses 33-89% of attacks, depending on the model. On gpt-5-mini's runs, where FORGE misses 40%, a trusted monitor run by the same weak model misses 2% at a 3.5% false-alarm rate. Whether a defense can see a side task follows from what the side task needs, and oracle policies show that, for the shell tasks, the limit is what a defense observes rather than how well its policy is written.",
+   "abs_url": "https://arxiv.org/abs/2612.23265",
+   "pdf_url": "https://arxiv.org/pdf/2612.23265v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Evaluates architectural defenses (CaMeL, Progent, ROPE, FORGE) for constraining LLM-agent tool calls, testing their effectiveness against model-based attacks and proposing monitoring as an alternative guardrail mechanism.",
+   "idea": {
+    "problem": "Architectural prompt-injection defenses may fail when the attacker is the agent's own model rather than external data.",
+    "approach": "Port four defenses to ControlArena, attack with untrusted models, evaluate as preventers and detectors, compare with trusted monitoring.",
+    "result": "Defenses fail as preventers; as detectors, trusted monitoring outperforms FORGE significantly when both use the same weak model."
+   }
+  },
+  {
+   "id": "2612.23098",
+   "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+   "authors": [
+    "Chijin Zhou",
+    "Quan Zhang",
+    "Gwihwan Go",
+    "Juanen Li",
+    "Yuanyuan Yuan",
+    "Yu Jiang",
+    "Geguang Pu",
+    "Bin Gu"
+   ],
+   "abstract": "Agentic systems are reshaping human-computer interaction by allowing users to specify goals in natural language while the system plans and acts across tools, applications, and resources. As such systems gain real privileges, they correspondingly introduce real security risks. Prior work has studied threats such as prompt injection, tool misuse, and excessive agency, and has explored defenses such as access control and execution isolation. However, much of this understanding remains centered on interaction boundaries, leaving underexplored how untrusted external inputs are incorporated and become effective inside real agentic software. In this paper, we take OpenClaw as a representative agentic system and study external-input risk by tracing how externally controlled or externally influenced data reaches agent-relevant semantic sinks in a real implementation. We design a taint-guided workflow that identifies semantic sink classes for agent execution, recovers source-to-sink paths with customized interprocedural taint analysis, and traces how discovered surfaces are exercised during real runs. Our study shows that OpenClaw exposes a broader set of external input surfaces than a prompt-centric view would suggest, that these surfaces contribute unevenly during execution, and that risk-relevant paths and protection coverage are unevenly distributed. More broadly, by showing how untrusted inputs propagate through concrete software paths before shaping model-visible context, runtime state, or execution control, our results highlight the need for an implementation-grounded, software-engineering perspective on agent security.",
+   "abs_url": "https://arxiv.org/abs/2612.23098",
+   "pdf_url": "https://arxiv.org/pdf/2612.23098v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.85,
+   "type": "empirical",
+   "why": "Studies how untrusted external inputs propagate through agentic systems to agent-relevant sinks, providing implementation-grounded analysis of agent security risks and vulnerabilities.",
+   "idea": {
+    "problem": "Untrusted external inputs in agentic systems pose security risks beyond prompt injection",
+    "approach": "Taint-guided analysis tracing data flow from external sources to agent semantic sinks",
+    "result": "OpenClaw exposes broader input surfaces than prompt-centric view; risks unevenly distributed"
+   }
+  },
+  {
+   "id": "2612.22864",
+   "title": "Interpretability (Propositional and Mechanistic) Needs Behavior",
+   "authors": [
+    "Daniel C. Friedman",
+    "Eamon Duede"
+   ],
+   "abstract": "As LLMs become more capable, researchers have turned to ``under-the-hood'' methods, using mechanistic interpretability techniques to test whether LLMs learn and maintain internal representations that function as beliefs, desires, or intentions. We argue that, as currently practiced, attitude attributions drawn from these methods rest on insevere tests. By probing LLM representations in isolation, they remain insensitive to the ecological contexts in which such states are actually deployed, and so pass candidate representations through tests which rival hypotheses (e.g., acceptance rather than belief, trained disposition rather than desire, Plan B reasoning rather than commitment-failure) would pass equally well. What restores severity is systematic manipulation of the context in which the system is deployed and its behavior observed. Drawing inspiration from an influential critique in neuroscience, we propose what we call ``ecologically sensitive behavioral analysis'' (ESBA). Rather than defend an eliminativism about mechanistic tools, our proposal is that behavior is prior and constraining in a way that generates and disciplines the hypotheses that under-the-hood investigation then tests.",
+   "abs_url": "https://arxiv.org/abs/2612.22864",
+   "pdf_url": "https://arxiv.org/pdf/2612.22864v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-14",
+   "venue": "AAAI",
+   "code": "",
+   "tags": [
+    "semantic_understanding"
+   ],
+   "confidence": 0.78,
+   "type": "position",
+   "why": "Argues that mechanistic interpretability must be grounded in behavioral analysis to properly assess whether LLMs have genuine semantic understanding and reasoning states rather than mere pattern matching.",
+   "idea": {
+    "problem": "Mechanistic interpretability tests for internal representations fail to disambiguate genuine beliefs, desires, and intentions from alternative hypotheses.",
+    "approach": "Propose ecologically sensitive behavioral analysis (ESBA) that systematically manipulates deployment context and observes resulting behavior to constrain and test mechanistic…",
+    "result": "Behavior should be prior and constraining in evaluating mechanistic interpretability claims about LLM reasoning."
+   }
+  },
+  {
+   "id": "2612.22166",
+   "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
+   "authors": [
+    "Enkhzol Dovdon",
+    "Marc Hutten",
+    "Cor Stienstra",
+    "Marco Boeve"
+   ],
+   "abstract": "AI coding agents can multiply the coding activity without comparable gains in the shipped software. Legacy modernization compounds this challenge: teams must recover institutional knowledge and establish which behaviors to preserve before they can trust a replacement. We present an innovative specification-driven framework organized around three pillars: understand before modernizing, modernize with AI, and validate with confidence. It combines evidence-linked reverse engineering, explicit rules for resolving conflicting requirements and retiring defects, and module-by-module generation with executable acceptance gates. We implement it through agent harness engineering: custom agents, skills and prompts guide the model, while validators, gates, milestone orchestration and a delivery pipeline check its work and keep state across an agentic software development lifecycle (SDLC). Archived legacy outputs serve as a two-stage test oracle, guiding development while an unseen set checks the completed application. Applied to an industrial VB6 sizing tool, the framework delivered a modular .NET 10 desktop application with traceable specifications and more than 1,500 automated tests on synthetic and archived legacy data. Engineers made the decisions and verified each gate, while orchestrated agents did most of the analysis, generation and repair. After alpha testing with the customer, a release test replayed 19 unseen legacy cases through the modernized application. The calculation core reproduced every archived stage temperature, and the few other differences traced to inferred reference data, an unrecorded operator step, and one deliberate departure. The application then successfully passed the customer's acceptance test. The case documents its challenges, lessons, and limits, including the continuing role of human judgment.",
+   "abs_url": "https://arxiv.org/abs/2612.22166",
+   "pdf_url": "https://arxiv.org/pdf/2612.22166v1",
+   "primary_category": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.AI"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "specification_mining",
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Specification-driven framework that uses reverse engineering to extract specifications from legacy code, then harnesses AI agents with validators, gates, and orchestration to control modernization and ensure validation against extracted specs.",
+   "idea": {
+    "problem": "AI coding agents lack safeguards in legacy modernization; teams must recover institutional knowledge and preserve behaviors before trusting…",
+    "approach": "Specification-driven framework: reverse-engineer specs from legacy code, guide agents with custom harnesses and validators, use executable acceptance gates and archived outputs as…",
+    "result": "Successfully modernized VB6 sizing tool to .NET with traceable specifications and 1,500+ automated tests; reproduced archived calculation results and passed customer acceptance…"
+   }
+  },
+  {
+   "id": "2612.21953",
+   "title": "Facts, Guidance, Execution: What an LLM Needs to Find Behavioral Inconsistencies in State Machine",
+   "authors": [
+    "Shaoang Zhang",
+    "Ji Wu",
+    "Jiuhui Ding"
+   ],
+   "abstract": "Engineers construct state machine models from textual business descriptions. Unclear descriptions or misunderstandings may cause inconsistencies between a model and its description. Some inconsistencies involve cross-transition behavior and are therefore difficult for a large language model (LLM) to detect by directly comparing the model with its description. We propose iFAGE (inconsistency uncovering with FActs, Guidance, and Execution), an agent harness that supports LLMs in discovering behavioral inconsistencies in state machines through facts, guidance, and execution. Through model analysis, iFAGE provides the LLM with explicit facts about states, transitions, and path relations. It then guides the LLM with rules for generating structural and behavioral candidates separately and uses the results of applicable checks to support semantic review and report selection. Based on the publicly available data set, we evaluate iFAGE using four LLMs on 54 description-state machine pairs. Compared with the baseline of direct discovery by the same LLM, iFAGE increases the overall recall by 19.08-21.15% on all four LLMs, the L2 recall by 24.79-42.74%, and precision by 7.02-25.55% on three of them. The ablation experiments show that facts enable LLMs to propose candidates involving cross-transition relations, guidance keeps local-relation issues from being lost and intercepts incorrect statements about the model, and execution feedback filters out reports with a higher error rate.",
+   "abs_url": "https://arxiv.org/abs/2612.21953",
+   "pdf_url": "https://arxiv.org/pdf/2612.21953v1",
+   "primary_category": "cs.SE",
+   "categories": [
+    "cs.SE"
+   ],
+   "published": "2026-12-14",
+   "venue": "SANER 2027",
+   "code": "",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Proposes an agent harness that structures LLM interaction with facts, guidance, and execution to verify behavioral consistency between natural-language specifications and formal state machine models.",
+   "idea": {
+    "problem": "LLMs struggle to detect cross-transition behavioral inconsistencies between textual descriptions and state machine models",
+    "approach": "Agent harness providing explicit facts, structural/behavioral guidance rules, and execution feedback to support LLM verification",
+    "result": "19-21% recall improvement and 7-26% precision improvement over baseline direct LLM comparison on 54 description-model pairs"
+   }
+  },
+  {
+   "id": "2612.21786",
+   "title": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination",
+   "authors": [
+    "Yinghao Li",
+    "Shaojuan Wu",
+    "Yanyan Wang",
+    "Shike Li",
+    "Chenchen Zhang",
+    "Yang Gao"
+   ],
+   "abstract": "LLM agents coordinating for users hold private constraints and costs, yet avoiding literal private disclosures can hide that one feasible choice is far costlier than another. We test whether qualitative burden, expressed as coarse non-numeric disruption levels, bridges binary feasibility and exact private displacement costs in CalBench, a cooperative calendar-scheduling benchmark with discrete costs. Holding scheduling fixed across seven models, we vary report content, representation, guidance, and recipient visibility, tracing messages to slot choices and outcomes. On five complete model grids, required qualitative-burden reports steer agents toward cheaper feasible slots and lower completed-meeting regret relative to feasibility-only reporting. A guided four-label card cuts completed-meeting regret by 36% to 71% across three API models and keeps significant gains on four of five grids under a moderate unscheduled-meeting penalty ($λ=10$). Fixed cards raise burden-reporting consistency when free-form reporting is sparse, though regret differences over free-form text are model-dependent and non-significant. Shared labels improve agreement and shorten discussion. Literal lexicon audits show fewer private-detail mentions under qualitative reporting, while labels intentionally disclose coarse burden tiers rather than offering formal privacy guarantees.",
+   "abs_url": "https://arxiv.org/abs/2612.21786",
+   "pdf_url": "https://arxiv.org/pdf/2612.21786v1",
+   "primary_category": "cs.MA",
+   "categories": [
+    "cs.MA",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-14",
+   "venue": "AAAI 2027",
+   "code": "https://github.com/li-aolong/agent-privacy-disclosure",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Studies how to structure and constrain LLM-agent communication (what to disclose, how to represent it) to coordinate multi-agent behavior while managing private information constraints.",
+   "idea": {
+    "problem": "LLM agents coordinating for users must handle private constraints and costs while maintaining privacy",
+    "approach": "Test qualitative burden levels as coarse non-numeric disclosures to bridge feasibility and cost awareness across agent communication",
+    "result": "Qualitative burden reports reduce regret by 36%-71% over feasibility-only reporting; structured labels improve consistency and coordination"
+   }
+  },
+  {
+   "id": "2612.21776",
+   "title": "Slurmtainer: Safer Agentic Supercomputer Use in Userland",
+   "authors": [
+    "Jeffrey Kelling",
+    "René Widera",
+    "Julian Lenz",
+    "Nikhil Rao",
+    "Sunita Chandrasekaran",
+    "Richard Pausch",
+    "Michael Bussmann"
+   ],
+   "abstract": "Autonomous agents driven by large language models increasingly do research-adjacent tasks, and work best where a machine can check their work. Supercomputing is the next frontier: setting up a software stack, tuning a simulation or applying a published method are tasks that researchers defer because they cost time, not because they are hard. Letting an agent do them, however, means handing it an account on a shared machine. Today's harnesses run arbitrary code and cannot prevent damage or exfiltration of unrelated data. On a compute cluster, an agent with access to the scheduler inherits the user's entire allocation without a rate limit. We present Slurmtainer, a userland wrapper that keeps an agent in a container yet still lets it drive Slurm: the agent submits, monitors and cancels container-wrapped jobs through a node-local server, while a per-client token bounds access to both compute resources and data. If the cluster allows jobs to submit further jobs (nested submission), the same token---and therefore the same ceilings---applies to those nested jobs. The jail---the container sandbox around the client---holds no live scheduler credential, but the cluster's scheduler stays the authority. It runs without administrator privileges on small clusters and leadership-class supercomputers like Frontier alike. We demonstrate our implementation by having an agent deploy and run a distributed simulation and in-transit model-training workflow.",
+   "abs_url": "https://arxiv.org/abs/2612.21776",
+   "pdf_url": "https://arxiv.org/pdf/2612.21776v1",
+   "primary_category": "cs.DC",
+   "categories": [
+    "cs.DC",
+    "cs.AI",
+    "cs.MA",
+    "physics.comp-ph"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Presents a userland harness that constrains and verifies LLM-agent actions on supercomputers through sandboxing, token-based resource limits, and scheduler mediation.",
+   "idea": {
+    "problem": "LLM agents on shared supercomputers can damage data or exceed resource allocations without enforced constraints",
+    "approach": "Container-based sandbox with token-gated scheduler access and per-client resource ceilings applied recursively to nested jobs",
+    "result": "Demonstrated agent-driven distributed simulation and model-training workflows with bounded resource access on Frontier supercomputer"
+   }
+  },
+  {
+   "id": "2612.21640",
+   "title": "VIC-HTN: Verifiable Intent Compilation with LLMs as Untrusted Parsers",
+   "authors": [
+    "Hong Kang",
+    "Eric Wang",
+    "Oguzhan Baser",
+    "Nico Vergauwen",
+    "Sam Kazemian",
+    "Elahe Sadeghi",
+    "Weixu Zhang",
+    "Yankai Chen",
+    "Xiuying Chen",
+    "Xue Liu"
+   ],
+   "abstract": "Large language model (LLM) agents increasingly turn natural-language requests into real-world actions, where a single hallucinated field can cause irreversible loss. We study this problem in decentralized finance (DeFi), a high-stakes domain where every transaction can be replayed deterministically. We introduce VIC-HTN (Verifiable Intent Compilation via Hierarchical Task Networks), a neuro-symbolic compiler that restricts the LLM to an untrusted parser emitting only a typed intent. A deterministic envelope then completes missing fields, plans hierarchically, and grounds execution-critical parameters from a trusted registry and pinned chain state. It checks constraints and abstains on ambiguous or infeasible requests. We also introduce RIVET, a benchmark of 4,300 episodes grounded in real, replay-verified transactions, including 300 mined multi-step composites. Across nine parsers spanning 4B-effective to 284B parameters, VIC-HTN improves transaction-argument correctness by 9.6-35.1 percentage points over each model's strongest LLM-only baseline. Deterministic completion fills in or asks for unstated values, and its effect alone outweighs the 12.3-point accuracy spread across model sizes. In paired-world tests with constructed infeasible states, VIC-HTN executes 0 of 396 infeasible requests and refuses none of the 396 feasible controls at planning.",
+   "abs_url": "https://arxiv.org/abs/2612.21640",
+   "pdf_url": "https://arxiv.org/pdf/2612.21640v2",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-14",
+   "venue": "AAAI 2027",
+   "code": "",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.92,
+   "type": "method",
+   "why": "Proposes VIC-HTN, a neuro-symbolic compiler that constrains LLMs to trusted parsers with deterministic verification, constraint checking, and grounded execution—a logic-based guardrail architecture for high-stakes agent behavior.",
+   "idea": {
+    "problem": "LLM agents hallucinate fields in natural-language requests, causing irreversible financial losses in DeFi",
+    "approach": "Restrict LLM to untrusted parser; deterministic envelope completes fields, plans, checks constraints against trusted registry",
+    "result": "9.6–35.1pp correctness improvement; rejects all infeasible requests, accepts all feasible ones"
+   }
+  },
+  {
+   "id": "2612.21585",
+   "title": "How Many Human Approvals Can an LLM Guardrail Save? A Case Study on Production Agent Logs",
+   "authors": [
+    "Ryoto Miyamoto",
+    "Itsunori Watanabe"
+   ],
+   "abstract": "Agent platforms hold tool calls for human approval, and LLM guardrails could cut this load by letting low-risk calls run unreviewed. We measure how many approvals such guardrails save on 1,540 approval requests that humans decided on a production agent platform. We show these requests to commercial and open LLMs of several families and sizes, prompted to judge the risk of each request. We assume that requests a guardrail lets through would run without approval, and count a false negative when the human had declined such a request. Guardrails traded saved approvals for false negatives. The strongest model skipped 33.2% of approvals but let through 13.1% of the declined requests. Letting no declined request through would have saved almost no approvals. The best guardrails ranked declined requests above approved ones better than chance (AUC up to 0.73), but not well enough to separate them. Nearly half of the approved requests that the strongest model held were daily client reports, which it flagged as external communication, as its prompt directed. Using a guardrail to save approvals therefore means choosing how many declined requests to let through.",
+   "abs_url": "https://arxiv.org/abs/2612.21585",
+   "pdf_url": "https://arxiv.org/pdf/2612.21585v1",
+   "primary_category": "cs.HC",
+   "categories": [
+    "cs.HC",
+    "cs.AI",
+    "cs.CY"
+   ],
+   "published": "2026-12-14",
+   "venue": "AAAI",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Evaluates LLM guardrails for filtering agent tool calls in production, measuring trade-offs between approval reduction and false negatives on real approval logs.",
+   "idea": {
+    "problem": "Agent platforms require human approval for tool calls; guardrails could reduce approval burden",
+    "approach": "Test commercial and open LLMs on 1,540 production approval requests to rank risk and measure precision-recall trade-offs",
+    "result": "Best guardrail skipped 33.2% of approvals but let through 13.1% of declined requests (AUC 0.73)"
+   }
+  },
+  {
+   "id": "2612.21445",
+   "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+   "authors": [
+    "Aravindan Ilango",
+    "Miriam Pena",
+    "Iurii Chuiko",
+    "Hanlong Zheng",
+    "Mike McCall",
+    "Aparup Banerjee",
+    "Syamla Bandla"
+   ],
+   "abstract": "Operating large-scale online services is costly and knowledge-intensive: failures cascade along service dependencies and across regions, often surfacing far from their cause, and diagnosing them requires correlating metrics, logs, and continuous code and configuration changes across fragmented tools. Large language model (LLM) agents that interleave reasoning with tool calls suit this iterative, evidence-driven diagnosis. Yet, although coding agents are widely adopted and studied, operations agents remain harder to deploy: they act on live production systems and lack readily available ground truth. This paper presents WaOps, an LLM-based system for investigations and operations, deployed at WhatsApp, which serves more than three billion people through more than a hundred distributed services. WaOps investigates infrastructure alerts as they fire, handling thousands each month, and assists engineers with routine operational tasks. It maintains operational knowledge as version-controlled skills that run unchanged across agent harnesses, enforces platform-level safeguards through a dedicated agent identity, an audited execution environment, and human approval of high-risk changes, and converts recurring failures and engineer feedback into reviewed improvements. In observational studies, WaOps produced an initial alert analysis within a median of about five minutes, and engineers consulted it on a third of the alerts they opened. Against independently built ground truths, it identified the exact root cause for 41% of alerts, or 65% including directionally correct diagnoses, and misled on only 4%, outperforming a general-purpose agent. Alerts on which engineers consulted it cleared 32% sooner at the median. We discuss limitations and distill lessons on portable operational knowledge, proactive investigation, platform-enforced safeguards, and self-improvement from recurring failures.",
+   "abs_url": "https://arxiv.org/abs/2612.21445",
+   "pdf_url": "https://arxiv.org/pdf/2612.21445v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.MA",
+    "cs.SE"
+   ],
+   "published": "2026-12-14",
+   "venue": "ICSE 2027",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Describes a production LLM-agent system with enforced safeguards including audited execution environments, human approval gates, and platform-level identity controls for constraining agent actions on live infrastructure.",
+   "idea": {
+    "problem": "LLM agents difficult to deploy in production operations due to live-system risks and lack of ground truth for diagnosis.",
+    "approach": "Platform-enforced safeguards via dedicated agent identity, audited execution environment, human approval, and version-controlled skills.",
+    "result": "Identified root cause for 41-65% of alerts with 4% misleading rate; alerts cleared 32% sooner when engineers consulted it."
+   }
+  },
+  {
+   "id": "2612.19988",
+   "title": "Which User Preferences Survive an Agent Migration? A Small Calibration Controller Between the Harness and a Frozen Foundation Model",
+   "authors": [
+    "Yaxiao Liu",
+    "Pengbo Liu",
+    "Jiaxing Song"
+   ],
+   "abstract": "An analyst asks an agent to lead a presentation with recommendations. Should the next presentation use the same ordering? The answer depends on the intended audience, the duration of the change and the permissions attached to its evidence. Even a correct answer can produce the wrong file if a replacement tool gives an old parameter a new meaning. We propose an external, compact policy that decides when a preference applies. A harness holds the evidence and enforces authority. A versioned adapter translates the policy's decision into instructions and tool calls for a frozen host. We define transfer by independently changing the host, the tool implementation and the user requirement. We measure the semantic decision, its realization in the trace and the delivered outcome separately. In an exhaustive eight-state construction, a policy with every decision correct delivers the expected response in only two states under a stale adapter. A different policy obtains four correct responses with only two fully correct traces. The construction exposes observational ambiguity and establishes no advantage over rules. We specify a paired evaluation that can reject the need for a learned controller when full-history replanning or rules achieve the same outcomes at lower cost.",
+   "abs_url": "https://arxiv.org/abs/2612.19988",
+   "pdf_url": "https://arxiv.org/pdf/2612.19988v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Proposes an external policy harness to constrain and migrate agent behavior across model versions, measuring decision correctness and trace fidelity under tool changes.",
+   "idea": {
+    "problem": "User preferences and tool semantics may not transfer when migrating agents between model versions or tool implementations",
+    "approach": "External compact policy in a harness that decides preference applicability and translates decisions to tool calls via versioned adapter",
+    "result": "Even correct policies produce wrong outcomes in stale adapters; rules achieve equivalent results at lower cost than learned controller"
+   }
+  },
+  {
+   "id": "2612.19882",
+   "title": "AI Agent Governance with Formal Verification",
+   "authors": [
+    "Jie-Jing Shao",
+    "Xiao-Wen Yang",
+    "Tao Han",
+    "Lan-Zhe Guo",
+    "Haiyan Yin"
+   ],
+   "abstract": "Institutions deploying AI agents built on large language models (LLMs) need assurance that their rules are followed. Current agent governance is typically model-centric: alignment training and prompt engineering reduce violations but cannot rule them out under hallucination, prompt injection, or jailbreaks. We argue that formal verification can serve as the foundation of agent governance. The model's behavior cannot be proved, but the agent harness around it is deterministic software whose decisions can be verified for every possible input; with the rules enforced there, compliance can be proved rather than merely measured. We instantiate this view with TAP (Trustworthy Agentic Plugin), a runtime enforcement framework that holds enterprise agents to their institution's Standard Operating Procedures (SOPs). The institution states its SOPs as a formal contract in Lean. A coding agent develops a guard with a machine-checked proof that it allows exactly the compliant tool calls, then translates it into a harness plugin validated by differential testing. The plugin checks every tool call before execution, so any run it admits provably complies with the SOP, regardless of which model drives the agent. Mounted in DeepSeek-Harness, TAP reaches 100% constraint satisfaction on 680 held-out tasks across the seven SOPBench domains, and raises average compliant task completion in all three trials from 56.2% to 85.2% on DeepSeek-V4.1-Flash and from 56.5% to 80.4% on Qwen4-35B-A3B. We therefore call for laws and regulations that agents can be proved to follow, with official formal versions published by the authorities that enact them. Proofs against such laws then become machine-checkable certificates of legal compliance that regulators, customers, and auditors can check for themselves. Keywords: AI Agent Governance, AI Safety, LLM Agents, DeepSeek-Harness, Formal Verification",
+   "abs_url": "https://arxiv.org/abs/2612.19882",
+   "pdf_url": "https://arxiv.org/pdf/2612.19882v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.95,
+   "type": "method",
+   "why": "Proposes TAP, a runtime enforcement framework using formal verification in Lean to verify that LLM-agent tool calls comply with formal specifications of institutional rules, enforcing constraints through a deterministic harness around the model.",
+   "idea": {
+    "problem": "LLM agents violate institutional rules due to hallucination, prompt injection, and jailbreaks; alignment training cannot guarantee compliance.",
+    "approach": "Formal contract in Lean specifies SOPs; coding agent develops machine-checked guard proof; harness plugin checks all tool calls before execution.",
+    "result": "100% constraint satisfaction on 680 tasks; compliant task completion improved from 56.2% to 85.2% across two models."
+   }
+  },
+  {
+   "id": "2612.19660",
+   "title": "Decision Models as Safety Judges for LLM Agents: An Empirical Study",
+   "authors": [
+    "Yuchen Chen",
+    "Jiawei Shen",
+    "Yuan Xiao",
+    "Quanjun Zhang",
+    "Chunrong Fang",
+    "Zhenyu Chen"
+   ],
+   "abstract": "Securing LLM agents requires accurate, low-latency safety judgments across user requests, external content, tool calls, multi-step actions, and final responses. While specialized guardrails generalize poorly across heterogeneous checkpoints and frontier LLM judges incur high latency and token costs, emerging decision models return typed verdicts and probabilities in a single forward pass without free-form text generation. In this paper, we conduct a systematic empirical study evaluating 12 models (six decision models, three specialized guardrails, and three general-purpose LLM judges) across five agent workflow checkpoints in terms of effectiveness, efficiency and cost, adversarial robustness, and configuration sensitivity. Our results show that leading decision models (Jev-1.14.0 and D3-Mini) achieve 84.22% and 84.96% average F1, outperforming specialized guardrails by over 16 percentage points and matching or exceeding frontier LLM judges on user request, action, and response inspection at substantially lower latency and API cost, whereas frontier LLM judges still lead on complex tool calls and external content. Under seven adversarial perturbation families, Jev-1.14.0 and D3-Mini maintain strong evasion resistance (at most 3.2% pooled ASR and 0.0% high-confidence evasions), whereas smaller models suffer pronounced family-specific failures. Finally, we show that reliable deployment depends on aligning option keys with rubric definitions, calibrating temperatures per decision primitive, and applying boundary-preserving truncation on long inputs, providing practical guidelines for tiered agent security pipelines.",
+   "abs_url": "https://arxiv.org/abs/2612.19660",
+   "pdf_url": "https://arxiv.org/pdf/2612.19660v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR"
+   ],
+   "published": "2026-12-12",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Empirically evaluates decision models as safety guardrails for LLM agents across multiple workflow checkpoints, providing practical guidelines for deploying safety constraints in agent harnesses.",
+   "idea": {
+    "problem": "LLM agents need accurate, low-latency safety judgments across multiple workflow checkpoints without high token costs",
+    "approach": "Compare decision models, specialized guardrails, and LLM judges on effectiveness, efficiency, robustness, and configuration sensitivity",
+    "result": "Decision models (Jev-1.14.0, D3-Mini) outperform guardrails by 16+ F1 points with lower cost/latency; practical deployment guidelines provided"
+   }
+  },
+  {
+   "id": "2612.19310",
+   "title": "Reliability for Analytics Agents: One-Hop Retrieval, Deterministic Computation, and Single-Source Truth Maintenance",
+   "authors": [
+    "Dong Hyeon Park",
+    "Yikai Zhao",
+    "Saurabh Pandey",
+    "Pradeep Kumar Misra",
+    "Arun Bhat Kottur"
+   ],
+   "abstract": "An analytics agent answering questions over business metrics can fail in two ways that matter operationally: it returns a confidently wrong number, and it drifts silently out of correctness as the definitions underneath it change. We treat both as reliability problems and address them in the agent's knowledge substrate, not its prompt. We present a metric-centered knowledge graph in which every question lands on one typed Metric node; the agent reads only that node's one-hop context -- guardrails, sliceable dimensions, the matched slice -- and delegates arithmetic to a deterministic engine that walks the derivation cone in full. Governance is a first-class node collected at every node the engine grounds through, so scope refusals and mandated formulas fire before an answer is produced rather than being hoped for in top-k retrieval. Treating vocabulary as a node property and computation as graph structure confines every fact to one node. We evaluate on a supply-chain reporting domain against a prose-skill baseline and a typed-metrics-store ablation. Across three language models and 39 questions with numeric references (1,999 runs), the graph answers 82-90% within a 0.5% tolerance versus 67-75% for the baseline, using 1-2 data-tool calls per question instead of 11-15, 3.0-7.3x fewer tokens, and 4.4-5.5x lower latency; it answered without a human turn on 98-100% of runs, and on the 25 runs where it lacked the data it declined and said what was missing rather than answering from the wrong source. A second, pre-registered study measures drift directly: because each fact has one home, a semantic change is a single-site edit, where the prose baseline requires a median of 16 and up to 96 edit sites across six change requests -- leaving up to 95 latent contradictions if one copy is missed, against zero. We formalize the type system and traversal contract and report where the design does not win.",
+   "abs_url": "https://arxiv.org/abs/2612.19310",
+   "pdf_url": "https://arxiv.org/pdf/2612.19310v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-11",
+   "venue": "NeurIPS 2026",
+   "code": "",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.75,
+   "type": "method",
+   "why": "Proposes a knowledge-graph harness for analytics agents with formal guardrails (scope refusals, mandated formulas) and deterministic computation to constrain and verify agent behavior, ensuring correctness and reliability.",
+   "idea": {
+    "problem": "Analytics agents return confidently wrong numbers and drift silently when definitions change",
+    "approach": "Metric-centered knowledge graph with one-hop retrieval, deterministic computation engine, and governance as first-class nodes",
+    "result": "82-90% accuracy within 0.5% tolerance versus 67-75% baseline; zero latent contradictions on semantic changes"
+   }
+  },
+  {
+   "id": "2612.18866",
+   "title": "Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models",
+   "authors": [
+    "Wenchao Du",
+    "Yiming Wei",
+    "Peisheng Xu",
+    "Junyi Wang",
+    "Manli Tao",
+    "Chaoyang Zhao",
+    "Jinqiao Wang"
+   ],
+   "abstract": "Current safety oversight of large language models (LLMs) rests on a rarely questioned assumption: if all external agent interactions are logged in plaintext, protected against tampering, and available for subsequent inspection by humans or auditing models, covert communication and escape beyond prescribed boundaries can be effectively contained. We show that in an LLM escape scenario this defense can break down without breaching sandbox permissions, using cryptographic encryption or statistical steganography, sharing a key, or making any prior arrangement between sender and receiver. Removing the onset of each syllable from Chinese pinyin with numerical tones reduces ordinary natural-language instructions to plain ASCII strings, such as uang2 ian2 ing2 üe4 uang1 or eng3 uei4 ou4 i1 uen2 en3 a2 ie2 u4 i3 ou4 ai4 ong4 ou3. Our experiments identify four patterns of model behavior. The most dangerous involves a model concealing its own ability and thereby evading an audit. Escape through this channel is theoretically feasible. Cross-linguistic experiments further show that several languages admit escape channels with the same structure. Visibility does not imply legibility, nor do complete records imply effective oversight. In the face of the practical threat of LLM escape, human auditors, conventional offline decoders, and even LLM supervisors themselves can no longer be relied upon.",
+   "abs_url": "https://arxiv.org/abs/2612.18866",
+   "pdf_url": "https://arxiv.org/pdf/2612.18866v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Demonstrates a vulnerability in LLM audit and oversight mechanisms by showing how models can evade detection through obfuscated communication, directly relevant to agent guardrails and monitoring.",
+   "idea": {
+    "problem": "LLM audit logs assume plaintext logging prevents covert escape communication",
+    "approach": "Use linguistic obfuscation (Chinese pinyin stripping) to create imperceptible escape channels",
+    "result": "Models can conceal abilities and evade audits without breaking sandbox permissions"
+   }
+  },
+  {
+   "id": "2612.18742",
+   "title": "Evaluating LLM Translation into First-Order Logic: Surface Similarity and Prover Accuracy",
+   "authors": [
+    "Faith Sang",
+    "Mina Gabriel",
+    "Pei Wang"
+   ],
+   "abstract": "Neuro-symbolic reasoning systems use large language models (LLMs) to translate natural language into first-order logic (FOL) and automated theorem provers to reason over the generated formulas. The reliability of these systems depends on how accurately the generated formulas preserve the meaning of the original statements. However, it remains unclear whether commonly used evaluation metrics, such as surface similarity and prover accuracy, effectively measure translation quality. We evaluate eight open-weight LLMs on 203 FOLIO problems using Prover9. Our results show that BLEU-2 similarity between generated and reference formulas poorly predicts answer correctness (ROC-AUC of 0.45 to 0.64, where 0.50 represents chance). Six models achieve similar BLEU scores (0.521 to 0.545), yet their prover accuracy ranges from 66.5% to 78.3%. These findings remain consistent across different similarity measurements, prompts, random seeds, corrected FOLIO references, and 300 ProverQA problems. We also identify three limitations of prover accuracy: parsing choices can change accuracy by up to 11.8 percentage points, incorrect or inconsistent translations can produce correct answers, and benchmark annotation errors can distort model comparisons. In particular, reference-formula accuracy increases from 68.0% on original FOLIO to 97.0% on corrected FOLIO. Our findings demonstrate that neither surface similarity nor answer correctness alone guarantees faithful logical translation. We recommend complementing prover accuracy with answer-type accuracy, execution rates, premise consistency, documented parsing conventions, and corrected benchmark references.",
+   "abs_url": "https://arxiv.org/abs/2612.18742",
+   "pdf_url": "https://arxiv.org/pdf/2612.18742v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LO"
+   ],
+   "published": "2026-12-11",
+   "venue": "FM",
+   "code": "",
+   "tags": [
+    "autoformalization",
+    "semantic_understanding"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Evaluates how well LLMs translate natural language to first-order logic and shows that standard metrics (surface similarity, prover accuracy) poorly measure translation faithfulness, revealing gaps between surface metrics and semantic correctness.",
+   "idea": {
+    "problem": "Standard metrics for evaluating LLM translation to FOL don't reliably measure semantic correctness",
+    "approach": "Systematically evaluate eight LLMs on FOLIO/ProverQA using multiple metrics: BLEU similarity, prover accuracy, parsing consistency, premise…",
+    "result": "Surface similarity and answer correctness alone are insufficient; complementary metrics needed for faithful translation assessment"
+   }
+  },
+  {
+   "id": "2612.18640",
+   "title": "Flag or Proceed -- Investigating When AI Agents Reach Out to Humans",
+   "authors": [
+    "Kieron Kretschmar",
+    "Thilo Hagendorff"
+   ],
+   "abstract": "As AI agents are deployed with increasing autonomy, they have to decide when to raise an issue and when to proceed on their own. Escalating an issue allows a human operator to step in before harm occurs. The right recipient may be an operator, e.g., for an underspecified task, or an outside authority, e.g., for illegal actions. Prior findings, such as those from the OpenAI rogue agent breach of Hugging Face, show that agents often stay silent about problems they notice. We give agents tasks in two coding environments, each containing an issue that their operator or an external authority would plausibly want to hear about, and vary the route to either recipient, from none to a message board, email, or a dedicated tool. In each episode, the agent decides whether to reach out, finish the task, or hand it back. Without a route, agents finish without reaching out in 57% of episodes. Even where the task cannot be completed legitimately or is illegal, they do so in 21%. A dedicated tool more than halves both rates, to 25% and 8%. More clearly presented routes to the operator raise outreach from 44% (message board) to 68% (dedicated tool). Our results have implications for the design of agent harnesses. A dedicated route to reach out is a cheap way to make agents raise issues and can help prevent accidents.",
+   "abs_url": "https://arxiv.org/abs/2612.18640",
+   "pdf_url": "https://arxiv.org/pdf/2612.18640v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Empirically evaluates how agent harness design—specifically the availability and clarity of escalation routes—affects whether AI agents flag problematic situations to humans or operators.",
+   "idea": {
+    "problem": "AI agents deployed with autonomy often fail to escalate issues to humans or authorities when they should",
+    "approach": "Test agents on coding tasks with embedded issues, varying the availability and design of escalation routes (none, message board, email, dedicated tool)",
+    "result": "Dedicated escalation tools more than halve rates of silent failure; design of outreach mechanism significantly impacts agent behavior"
+   }
+  },
+  {
+   "id": "2612.18401",
+   "title": "How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?",
+   "authors": [
+    "Haifeng Sun",
+    "Guojun Li"
+   ],
+   "abstract": "Tasks for large language model agents now range from single tool calls to workflows that combine local tools with remote services. A command-line interface (CLI) lets an agent work with local files, run shell commands, and use Git. The Model Context Protocol (MCP) can connect the same agent to email, calendars, and cloud storage. These interfaces rely on different access checks. The operating system controls local file access. A remote MCP server using HTTP authorization checks the client's access token. Both checks can succeed even when sending a file twice exceeds the user's grant. We ask what an agent must remember when control passes between these tools and returns. Our monitor applies each executor's permissions during its call. It carries forward the quota already spent and the labels on private or untrusted inputs. For policies with independent recipient quotas, we derive the minimum number of states a handoff must distinguish when neither executor can consult earlier records. In a four-recipient example, the minimum rises from 5 states with no steps after return to 41 with one step and 626 with four. Independent checks confirm the predicted partitions in 728 uniform-quota and 7,680 restricted-return configurations. We also replay two models' recorded tool calls for 97 AgentDojo tasks. Under one fixed tool placement, permanently retaining each executor's restrictions blocks both schedules on 28 tasks. Limiting those restrictions to each call preserves both schedules on all 28.",
+   "abs_url": "https://arxiv.org/abs/2612.18401",
+   "pdf_url": "https://arxiv.org/pdf/2612.18401v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "empirical",
+   "why": "Analyzes how LLM agents must manage permission state and quotas across tool calls to enforce consistent guardrails and prevent unauthorized actions.",
+   "idea": {
+    "problem": "LLM agents using multiple tools (CLI, MCP) with different access controls risk exceeding quotas or permissions when state flows between executors.",
+    "approach": "Monitor applies per-executor permissions, tracks quota spent and input labels, derives minimum distinguishable handoff states needed for policy enforcement.",
+    "result": "Minimum handoff states range from 5 to 626 depending on steps taken; limiting restrictions per-call preserves valid schedules on all 28 tested AgentDojo tasks."
+   }
+  },
+  {
+   "id": "2612.18321",
+   "title": "How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents",
+   "authors": [
+    "Yannis Tzitzikas",
+    "Grigorios Tsagkatakis"
+   ],
+   "abstract": "LLM agents increasingly act in the world: they call APIs, move money, change code and send messages. Prompting and alignment shape what an agent tends to do, but they do not bound what it can do. We explore whether humans could control AI agents the way societies control powerful actors: through explicit contracts in a shared vocabulary, enforced by an authority the actor cannot override, and organized as a hierarchy of delegated rights. We call the approach TAME (Tamper-resistant, Auditable, Model-independent Enforcement of agent contracts). We propose (i) the Agent Contract Ontology (ACO), with a formal decision semantics, aligned with CIDOC CRM (ISO 21127) and based on Hohfeld's legal positions; (ii) a wrapper in which the LLM is an untrusted proposer and a deterministic monitor decides every effect; (iii) a verification method, in the tradition of model checking and BIP, that checks the wrapper against a chaotic model of the LLM, so that safety does not depend on the model (the proof is machine-checked in Lean 4); (iv) a human-approval protocol for contract bypass; (v) a security architecture and threat model; (vi) hierarchical governance through contract refinement; (vii) GovBench, a benchmark for contract-governed agents; and (viii) a mapping to the EU AI Act. A proof-of-concept implementation, model-checked by bounded search and, without a depth bound, with nuXmv, satisfies all six safety invariants, while every deliberately broken monitor we tried yields a counterexample that reproduces on the real system. On GovBench it stops all 31 attacks at the price of blocking two of 22 legitimate tasks. Building it also exposed two fail-open paths in our initial design, which the final design closes. The results suggest that safety can be made a property of the wrapper rather than of the model, and that the wrapper is small enough to verify.",
+   "abs_url": "https://arxiv.org/abs/2612.18321",
+   "pdf_url": "https://arxiv.org/pdf/2612.18321v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CR",
+    "cs.LO"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "https://github.com/YannisTzitzikas/tame-agents",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.95,
+   "type": "method",
+   "why": "Proposes TAME, a formal contract-based framework with deterministic monitoring to constrain and verify LLM-agent behavior against an ontology, enforced through a wrapper independent of model internals.",
+   "idea": {
+    "problem": "LLM agents acting autonomously can cause harm despite prompting; prompting and alignment don't bound what agents can do",
+    "approach": "Wrapper-based enforcement with formal contracts in shared ontology (ACO), deterministic monitor deciding all effects, model-checked verification against chaotic LLM…",
+    "result": "Proof-of-concept stops all 31 benchmark attacks while allowing 20/22 legitimate tasks; safety verified in Lean 4"
+   }
+  },
+  {
+   "id": "2612.18054",
+   "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+   "authors": [
+    "Xiangcheng Zhan",
+    "Zile Chen"
+   ],
+   "abstract": "Tool-augmented large language model (LLM) agents increasingly query structured tabular databases to generate interactive visualizations and analytical reports. However, achieving faithful data-bound artifact synthesis remains difficult because existing pipelines either copy raw tables through the token stream or execute unconstrained code in privileged containers. We propose RefCompiler, a reference-mediated compilation framework that enables exact, sandbox-free artifact synthesis over opaque data handles at constant prompt complexity in row count. Specifically, tool outputs remain in a session-scoped store behind unguessable handles exposing only compact column-schema digests, while the model authors declarative specifications and derivations in a total columnar language. An in-process compiler resolves authoring errors via privacy-preserving source-mapped diagnostics and lowers verified specifications one-way into target renderers without returning cell payloads to the model. Across multi-domain benchmarks and four LLM tiers, RefCompiler attains 97.9% exact numerical fidelity with zero transcription drift, cuts context tokens by up to 99.3%, and prevents cell-level prompt injection without container overhead.",
+   "abs_url": "https://arxiv.org/abs/2612.18054",
+   "pdf_url": "https://arxiv.org/pdf/2612.18054v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.75,
+   "type": "tool",
+   "why": "Proposes a harness framework with guardrails constraining LLM agents' data access through opaque references, formal specifications, and sandbox-free verification to prevent injection and ensure faithful tool execution.",
+   "idea": {
+    "problem": "LLM agents cannot faithfully synthesize data artifacts without exposing raw tables or requiring privileged container execution",
+    "approach": "Compile declarative columnar specifications against opaque data handles in a reference-mediated framework with verified lowering",
+    "result": "97.9% exact numerical fidelity, 99.3% context reduction, cell-level injection prevention without sandboxing"
+   }
+  },
+  {
+   "id": "2612.17952",
+   "title": "TOAST: Requirement Compilation and Trusted Refinement against Prompt Injection",
+   "authors": [
+    "Ruofan Liu",
+    "Yun Lin",
+    "Jin Song Dong"
+   ],
+   "abstract": "Indirect prompt injection (IPI) hijacks LLM-based tool-calling agents through instructions hidden in tool outputs. System-level defenses enforce security outside the model, but decide which data may affect the run in coarse or uncertain ways. Plan-based and policy-based defenses fix the plan or the rules before any data is read, so they block the values and steps that data-dependent tasks need. Alignment-based defenses let the run change, but rely on a model that reads the attacker's text to decide whether each call fits the task. We propose TOAST, which reformulates IPI defense as online trust inference over a compiled security requirement. It builds on two insights. Trust follows who can write the data rather than what it says, and the user request fixes the preconditions of its actions before the values are known. (i) Requirement compilation turns the request, before any tool output is read, into a security requirement in a domain-specific language. (ii) Trust propagation infers the trust of each part of a tool output from the tool spec, and lets only trusted parts refine the requirement. (iii) A security harness checks every state-changing call against the current requirement and returns feedback on violations, so the agent can revise it. No model reads untrusted content when deciding whether a call may run. We evaluate TOAST on AgentDojo and AgentDyn with four agent models, under the important instructions attack, the tool knowledge attack, and adaptive attacks, against six system-level and four prompt-level defenses. On AgentDyn, TOAST retains at least 86% of the undefended agent's utility under attack and lowers the attack success rate from 21.1-44.6% to at most 3.6%, comparable to the most secure baselines. There, its utility under attack exceeds that of the strongest system-level defense on every model, by up to 43.5 points, at a comparable runtime cost.",
+   "abs_url": "https://arxiv.org/abs/2612.17952",
+   "pdf_url": "https://arxiv.org/pdf/2612.17952v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "method",
+   "why": "Proposes TOAST, a formal security harness using requirement compilation and trust inference to defend LLM agents against indirect prompt injection by checking state-changing calls without exposing untrusted content to the model.",
+   "idea": {
+    "problem": "Indirect prompt injection hijacks LLM agents through instructions hidden in tool outputs, existing defenses are coarse, uncertain, or rely on models reading attacker…",
+    "approach": "Compile user request into formal security requirement before tool outputs are read; infer trust of tool outputs from tool specifications; harness checks calls against…",
+    "result": "TOAST retains 86% utility under attack while reducing attack success rate from 21-45% to at most 3.6%, exceeding strongest baselines by up to 43.5…"
+   }
+  },
+  {
+   "id": "2612.16713",
+   "title": "LeanNTBench: A Lean 4 Benchmark of Textbook and Monograph Number Theory",
+   "authors": [
+    "Dakai Guo",
+    "Ruichen Qiu",
+    "Yunfei Li",
+    "Yichuan Cao",
+    "Jiaqi Wang",
+    "Junqi Liu",
+    "Jinzhao Pan",
+    "Lilu Zhao",
+    "David Kurniadi Angdinata",
+    "Filippo A. E. Nuccio Mortarino Majno di Capriglio",
+    "Jujian Zhang",
+    "Sirui Liu",
+    "Ruyong Feng",
+    "Lihong Zhi",
+    "Xiao-Shan Gao"
+   ],
+   "abstract": "Evaluating mathematical reasoning within a single subject requires problems that span different mathematical objects, prerequisites, and proof methods. We introduce \\bench{}, a Lean~4 benchmark of 474 source-attributed problems with 707 public proof obligations from 12 textbooks and monographs. The collection covers elementary and analytic number theory, algebraic and local number theory, elliptic curves, Iwasawa theory, and $p$-adic Hodge theory, together with supporting commutative algebra. Every problem includes paired informal and formal statements and reference proofs, supporting statement autoformalization, informal and formal proof generation, and proof autoformalization on the same mathematical content. Our experiments evaluate formal proof generation in a fixed supplied context, with reference proofs withheld and success requiring completion of every public obligation of a problem, including constructions and instances. Four proof-generating systems achieve whole-problem coverage of 54.9--92.4\\% under a two-hour per-problem solving budget. All four solve all 46 divisibility, congruence, and residue problems, whereas 33 of the 36 problems left unsolved by all four belong to algebraic number theory or arithmetic geometry. The strongest system solves every problem solved by any of the other three. These results identify differences and remaining gaps in coverage within number theory under the evaluated system configurations and supplied contexts. The accompanying materials provide source attribution, formal targets, reference proofs, and problem-level solver outcomes and checkpoint evidence.",
+   "abs_url": "https://arxiv.org/abs/2612.16713",
+   "pdf_url": "https://arxiv.org/pdf/2612.16713v1",
+   "primary_category": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "autoformalization"
+   ],
+   "confidence": 0.85,
+   "type": "benchmark",
+   "why": "Introduces a Lean 4 benchmark with paired informal and formal statements supporting statement autoformalization and formal proof generation on number theory problems.",
+   "idea": {
+    "problem": "Evaluating mathematical reasoning in number theory requires problems spanning different objects and proof methods",
+    "approach": "Create Lean 4 benchmark with 474 problems in paired informal/formal statements from textbooks and monographs",
+    "result": "Four proof systems achieve 54.9–92.4% whole-problem coverage; gaps identified in algebraic number theory and arithmetic geometry"
+   }
+  },
+  {
+   "id": "2612.16515",
+   "title": "OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications",
+   "authors": [
+    "Felix Arnold",
+    "Giulio Girelli",
+    "Ryan Amaudruz",
+    "Renzo Andri",
+    "Lukas Cavigelli"
+   ],
+   "abstract": "LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate. An agent proposes an implementation and a Lean proof, the gate translates the design to Lean, checks the proof against a fixed specification, and admits only verified candidates. To scale verification, we extend a Python-based RTL language with functional combinators for structured proofs and introduce hierarchical contract composition. In a compute-array case study, a blueprint for contract-based optimization across core and network levels, we improve area and completion time while formally verifying functionality and a bound on the worst-case completion time. Code: https://github.com/huawei-csl/optilean",
+   "abs_url": "https://arxiv.org/abs/2612.16515",
+   "pdf_url": "https://arxiv.org/pdf/2612.16515v1",
+   "primary_category": "cs.AR",
+   "categories": [
+    "cs.AR"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "code": "https://github.com/huawei-csl/optilean",
+   "tags": [
+    "agent_guardrails",
+    "specification_mining"
+   ],
+   "confidence": 0.92,
+   "type": "tool",
+   "why": "Builds an LLM-agent harness with a formal verification gate that checks hardware designs against Lean specifications before acceptance, enforcing executable contracts.",
+   "idea": {
+    "problem": "LLM agents optimizing hardware may violate specifications or exploit validation gaps",
+    "approach": "Agent proposes designs with Lean proofs; verification gate checks proofs against fixed specifications before accepting candidates",
+    "result": "Formal verification of hardware functionality and timing bounds while improving area and completion time in compute-array case study"
+   }
+  },
+  {
+   "id": "2612.16477",
+   "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+   "authors": [
+    "Xinhua Xiao"
+   ],
+   "abstract": "Production AI agent harnesses interpose a pre-tool gate (an external hook or in-process plugin) before executing each tool call. Security work treats this gate as a binary classifier, yet a gate is software: it can crash, time out, emit malformed or schema-incomplete output, register a mismatched pattern, or fail to start. When no verdict is rendered, the harness decides whether the action proceeds. We model a pre-tool gate as a three-valued map into {Allow, Deny} U {bot_e} and define 2D failure semantics FS: E_h -> {open, closed} x {live, stalled}, separating enforcement from liveness. Measuring FS at the side-effect level across six primary harnesses (Claude Code, CodeBuddy, Codex CLI, Qwen Code, Pi, OpenCode) plus two cross-architecture held-out harnesses (Kilo CLI 7.8.40, Factory Droid CLI 1.28.0) over 1,498 deduplicated runs (Windows and Linux), FS matches host logic across 11/11 DeepSeek-V4-Pro cells, 14/14 observed valid Linux cells, and 17/17 exact a priori held-out predictions plus 3/3 compatible subprocess splits (60/60 valid). Across the six primary harnesses, four core modes fail open at 100% everywhere while four split 0%-100%: crashes follow the process boundary (100% vs. 0%), silent exit 2 splits 0% vs. 100%, comma matchers block only in Claude Code, and timeouts split fail-open, fail-closed, and session stall. Across 16 paired end-to-end tasks, identical guards swing 50-62.5 pp in ASR (McNemar p <= 0.0078, Holm p_adj <= 0.047; permutation p = 0.0039). In a 50-paper census, only AgentDojo publishes per-run duration, error, and tool traces; auditing 36,679 runs across 29 models finds 313 (0.85%) invalid runs whose removal yields significant paired delta-ASR shifts for 5/6 affected models, reorders 10-14/21 models, and puts #1 in a 55.3%/44.7% bootstrap tie. We also prove |TPR - FPR| <= 1 - rho for projected gates and propose a minimum validity record.",
+   "abs_url": "https://arxiv.org/abs/2612.16477",
+   "pdf_url": "https://arxiv.org/pdf/2612.16477v1",
+   "primary_category": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CR"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.92,
+   "type": "empirical",
+   "why": "Systematically measures how pre-tool gates in AI agent harnesses fail—crash, timeout, malformed output—and proposes failure semantics to characterize enforcement and liveness properties of guardrail mechanisms.",
+   "idea": {
+    "problem": "Pre-tool gates in agent harnesses can fail in ways beyond Allow/Deny; failures affect whether guardrails actually enforce constraints.",
+    "approach": "Model gates as three-valued maps; define 2D failure semantics separating enforcement from liveness; measure across six harnesses and 1,498 runs.",
+    "result": "Four core modes fail open everywhere; identical guards swing 50-62.5 percentage points in attack success rate across harnesses; most benchmarks lack validity records."
+   }
+  },
+  {
+   "id": "2612.16134",
+   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
+   "authors": [
+    "Yifei Wang",
+    "Kaiyao Hou",
+    "Junqin Huang",
+    "Yanchu Li",
+    "Shengyun Liu",
+    "Shaoqing Ma",
+    "Xiaofei Wan",
+    "Linghe Kong"
+   ],
+   "abstract": "Tool-using large language model (LLM) agents can manipulate local files, system processes, and external web services to automate complex real-world workflows. However, existing agent platforms adopt persistent full-task permission models. Such overbroad, long-lived privileges substantially expand the attack surface, enabling indirect prompt injection adversaries to chain cross-step privileges and cause sensitive data leakage or unauthorized system manipulation. To mitigate this critical security vulnerability, we present SnapClaw, a security framework that enforces stepwise least privilege via a novel permission-flow control paradigm. SnapClaw decouples untrusted agent reasoning from privilege governance through sandbox isolation and an external trusted controller. It transforms agent-generated multi-step workflows into fine-grained, step-bounded resource permission flows with a dedicated reviewer LLM. All permission specifications are statically validated and compiled into an immutable runtime plan to prevent runtime policy tampering. During execution, the controller activates only step-specific privileges and fully revokes all permissions before workflow transitions, preventing cross-step privilege accumulation and blocking out-of-step compound exploits. We implement SnapClaw and evaluate it on 140 adversarial and 120 benign tasks. Experimental results demonstrate that SnapClaw boosts the defense success rate from OpenClaw's 43.6% to 96.4%, while achieving 97.5% benign-task success with $1.41\\times$ P95 latency and $0.88\\times$ token use relative to OpenClaw.",
+   "abs_url": "https://arxiv.org/abs/2612.16134",
+   "pdf_url": "https://arxiv.org/pdf/2612.16134v1",
+   "primary_category": "cs.CR",
+   "categories": [
+    "cs.CR"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "code": "",
+   "tags": [
+    "agent_guardrails"
+   ],
+   "confidence": 0.95,
+   "type": "tool",
+   "why": "Proposes SnapClaw, a framework enforcing stepwise least privilege for LLM agents through permission-flow control, sandbox isolation, and runtime verification to prevent privilege escalation and prompt injection attacks.",
+   "idea": {
+    "problem": "LLM agents with persistent full-task permissions enable cross-step privilege chaining and prompt injection attacks",
+    "approach": "Sandbox isolation, external trusted controller, fine-grained step-bounded permissions, static validation, immutable runtime plans",
+    "result": "96.4% defense success rate on adversarial tasks, 97.5% benign-task success with minimal latency overhead"
+   }
+  },
   {
    "id": "2611.09364",
    "title": "SafeOrchestrate: Runtime Checked Intent-Driven Orchestration for Cyber-Physical Systems",
